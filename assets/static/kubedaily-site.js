@@ -49,6 +49,27 @@ function applyTheme(isDark, persist) {
   };
   update();
   window.addEventListener('resize', update, { passive: true });
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(update).observe(header);
+  }
+})();
+
+// Indicate horizontal overflow on scrollable pill/tab bars with edge fade masks.
+(function initScrollFadeMasks() {
+  const bind = (el) => {
+    const update = () => {
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      el.classList.toggle('has-scroll-left', el.scrollLeft > 2);
+      el.classList.toggle('has-scroll-right', maxScroll > 2 && el.scrollLeft < maxScroll - 2);
+    };
+    update();
+    el.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(update).observe(el);
+    }
+  };
+  document.querySelectorAll('.kube-nav-menu, .tm-workspace-nav-inner').forEach(bind);
 })();
 
 // Reading-width preference persists across visits.

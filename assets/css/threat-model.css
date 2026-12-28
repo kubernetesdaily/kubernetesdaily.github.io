@@ -172,7 +172,18 @@ html.dark,
 
 @media (max-width: 600px) {
   .tm-stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0.4rem;
+    padding-bottom: 0.15rem;
+  }
+  .tm-stats-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .tm-stat-card {
+    flex: 0 0 auto;
+    min-width: 96px;
   }
 }
 
@@ -762,12 +773,30 @@ html.dark,
   flex-wrap: wrap;
 }
 
-.tm-zoom-indicator {
+.tm-zoom-indicator-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  padding: 0.3rem 0.45rem;
+  border-radius: 0.4rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--tm-text-body);
   font-size: 0.74rem;
   font-weight: 700;
-  color: var(--tm-text-body);
-  min-width: 42px;
-  text-align: center;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.tm-zoom-indicator-btn:hover {
+  background: var(--tm-bg-elevated);
+  border-color: var(--tm-border);
+  color: var(--tm-text-head);
+}
+
+.tm-zoom-indicator {
   font-variant-numeric: tabular-nums;
 }
 
@@ -997,6 +1026,7 @@ html.dark,
 
 @media (max-width: 768px) {
   .tm-stage {
+    flex-direction: column;
     height: 62vh;
     min-height: 420px;
   }
@@ -1033,6 +1063,22 @@ html.dark,
 
 .tm-stage-badge-hint {
   opacity: 0.68;
+}
+
+@media (max-width: 640px) {
+  .tm-stage-badge {
+    position: static;
+    margin: 0.5rem 0.5rem 0;
+    border-radius: 0.65rem;
+    font-size: 0.68rem;
+    max-width: none;
+  }
+  .tm-stage-badge-hint {
+    display: none;
+  }
+  .tm-scroll-pane {
+    padding: 0.75rem 0.65rem 1rem;
+  }
 }
 
 .tm-flow-stepper {
@@ -1223,6 +1269,7 @@ html.dark,
 
 #diagram-scroll-pane svg {
   background-color: #ffffff;
+  color-scheme: light;
 }
 
 html.dark #diagram-scroll-pane svg,

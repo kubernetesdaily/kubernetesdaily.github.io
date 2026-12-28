@@ -302,3 +302,117 @@ test('policy card action buttons align and playbook terminal uses tm-code-block'
   const hasCodeBlock = await page.locator('#playbook-script-code').evaluate(el => !!el.closest('.tm-code-block'));
   expect(hasCodeBlock).toBe(true);
 });
+
+test('full-bleed KubeDaily layout spans 1440px cleanly beneath header', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/threat-model/', { waitUntil: 'domcontentloaded' });
+  await page.locator('#diagram-svg-target svg').waitFor({ state: 'attached' });
+  const widths = await page.evaluate(() => ({
+    mainW: Math.round(document.querySelector('main').getBoundingClientRect().width),
+    heroW: Math.round(document.querySelector('.tm-hero').getBoundingClientRect().width),
+    wsNavW: Math.round(document.querySelector('.tm-workspace-nav').getBoundingClientRect().width),
+    headerW: Math.round(document.querySelector('.kube-site-header').getBoundingClientRect().width),
+    headerBottom: Math.round(document.querySelector('.kube-site-header').getBoundingClientRect().bottom),
+  }));
+  expect(widths.mainW).toBe(1440);
+  expect(widths.heroW).toBe(1440);
+  expect(widths.wsNavW).toBe(1440);
+  expect(widths.headerW).toBe(1440);
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await page.waitForTimeout(100);
+  const sticky = await page.evaluate(() => ({
+    headerBottom: Math.round(document.querySelector('.kube-site-header').getBoundingClientRect().bottom),
+    wsNavTop: Math.round(document.querySelector('.tm-workspace-nav').getBoundingClientRect().top),
+  }));
+  expect(sticky.wsNavTop).toBe(sticky.headerBottom);
+});
+
+test('header stays single-row on tablet, shows GitHub link below lg, and adds scroll fade masks on overflow', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.goto('/threat-model/', { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(150);
+  const tablet = await page.evaluate(() => {
+    const header = document.querySelector('.kube-site-header');
+    const nav = document.querySelector('.kube-nav-menu');
+    const gh = document.querySelector('.kube-header-github');
+    return {
+      headerH: Math.round(header.getBoundingClientRect().height),
+      navOverflow: nav.scrollWidth > nav.clientWidth + 1,
+      ghVisible: getComputedStyle(gh).display !== 'none',
+    };
+  });
+  expect(tablet.headerH).toBeLessThanOrEqual(72);
+  expect(tablet.navOverflow).toBe(false);
+  expect(tablet.ghVisible).toBe(true);
+  const tabletFade = await page.evaluate(() => document.querySelector('.kube-nav-menu').classList.contains('has-scroll-right'));
+  expect(tabletFade).toBe(false);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(150);
+  const mobile = await page.evaluate(() => {
+    const nav = document.querySelector('.kube-nav-menu');
+    const ws = document.querySelector('.tm-workspace-nav-inner');
+    const gh = document.querySelector('.kube-header-github');
+    return {
+      ghVisible: getComputedStyle(gh).display !== 'none',
+      navHasRightFade: nav.classList.contains('has-scroll-right'),
+      wsHasRightFade: ws.classList.contains('has-scroll-right'),
+    };
+  });
+  expect(mobile.ghVisible).toBe(true);
+  expect(mobile.navHasRightFade).toBe(true);
+  expect(mobile.wsHasRightFade).toBe(true);
+});
+
+test('threat model SVG auto-fits viewport width on load and sheet switch, without transform ghost overflow, and enforces light color-scheme', async ({ page, browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark' });
+  const p = await ctx.newPage();
+  await p.route('https://api.github.com/**', route => route.abort());
+  await p.route('https://img.shields.io/**', route => route.abort());
+  await p.addInitScript(() => { localStorage.setItem('theme', 'light'); });
+
+  await p.goto('http://127.0.0.1:4189/threat-model/', { waitUntil: 'domcontentloaded' });
+  await p.locator('#diagram-svg-target svg').waitFor({ state: 'attached' });
+  await p.waitForTimeout(250);
+
+  const initial = await p.evaluate(() => {
+    const pane = document.getElementById('diagram-scroll-pane');
+    const svg = document.querySelector('#diagram-svg-target svg');
+    return {
+      paneW: pane.clientWidth,
+      paneScrollW: pane.scrollWidth,
+      svgW: Math.round(svg.getBoundingClientRect().width),
+      svgColorScheme: getComputedStyle(svg).colorScheme,
+      svgBg: getComputedStyle(svg).backgroundColor,
+    };
+  });
+  expect(initial.svgW).toBeLessThanOrEqual(initial.paneW);
+  expect(initial.paneScrollW).toBeLessThanOrEqual(initial.paneW + 4);
+  expect(initial.svgColorScheme).toBe('light');
+  expect(initial.svgBg).toBe('rgb(255, 255, 255)');
+
+  // Switching to Sheet 3 (3470px wide) also auto-fits cleanly.
+  await p.evaluate(() => window.switchSheet('security-architecture'));
+  await p.waitForTimeout(300);
+  const sheet3 = await p.evaluate(() => {
+    const pane = document.getElementById('diagram-scroll-pane');
+    const svg = document.querySelector('#diagram-svg-target svg');
+    return {
+      paneW: pane.clientWidth,
+      svgW: Math.round(svg.getBoundingClientRect().width),
+    };
+  });
+  expect(sheet3.svgW).toBeLessThanOrEqual(sheet3.paneW);
+
+  // Clicking 100% zoom button shows native scale (> 3000px), and Reset re-fits.
+  await p.locator('#btn-zoom-100').click();
+  const zoomed = await p.evaluate(() => Math.round(document.querySelector('#diagram-svg-target svg').getBoundingClientRect().width));
+  expect(zoomed).toBeGreaterThanOrEqual(3000);
+  await p.locator('button[onclick="resetZoom()"]').click();
+  const refit = await p.evaluate(() => ({
+    paneW: document.getElementById('diagram-scroll-pane').clientWidth,
+    svgW: Math.round(document.querySelector('#diagram-svg-target svg').getBoundingClientRect().width),
+  }));
+  expect(refit.svgW).toBeLessThanOrEqual(refit.paneW);
+  await ctx.close();
+});

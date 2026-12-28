@@ -633,7 +633,7 @@ html.dark,
 .kube-skip-link:focus { top: 1rem; }
 :focus-visible { outline: 3px solid #8b5cf6; outline-offset: 4px; }
 #main-content:focus { outline: none; }
-html { scroll-padding-top: 160px; }
+html { scroll-padding-top: calc(var(--kd-header-height, 64px) + 56px); }
 .kube-section-container { max-width: 1280px; margin: 0 auto; padding: 4rem 2rem; }
 .kube-start-section { background: var(--kd-bg); }
 .kube-learning-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; margin-top: 2rem; }
@@ -682,12 +682,12 @@ html.dark .kube-site-header,
   background-color: rgba(20, 17, 29, 0.9);
   border-color: var(--kd-border);
 }
-.kube-header-inner { @apply mx-auto flex flex-col gap-2.5 px-4 py-2.5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-10; max-width: 1520px; }
-.kube-header-top { @apply flex w-full items-center justify-between gap-3 lg:contents; }
+.kube-header-inner { @apply mx-auto flex flex-col gap-2.5 px-4 py-2.5 sm:px-6 md:flex-row md:items-center md:justify-between md:gap-3 lg:px-10; max-width: 1520px; }
+.kube-header-top { @apply flex w-full items-center justify-between gap-3 md:contents; }
 .kube-brand { @apply inline-flex shrink-0 items-center rounded-lg px-1 py-0.5 transition hover:opacity-90; }
 html.dark .kube-brand,
 .dark .kube-brand { background: #ffffff; padding: 0.25rem 0.5rem; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
-.kube-brand img { @apply block h-auto w-28 sm:w-32; }
+.kube-brand img { @apply block h-auto w-28 md:w-24 lg:w-32; }
 .kube-header-actions { @apply flex shrink-0 items-center gap-2; }
 .kube-theme-toggle {
   display: inline-flex;
@@ -707,14 +707,29 @@ html.dark .kube-brand,
   border-color: var(--kd-accent-border);
 }
 .kube-nav-menu {
-  @apply -mx-1 flex max-w-full items-center gap-1 overflow-x-auto rounded-full border p-1 px-1 lg:mx-0;
+  @apply -mx-1 flex max-w-full min-w-0 items-center gap-1 overflow-x-auto rounded-full border p-1 px-1 md:mx-0 md:gap-0.5 lg:gap-1;
   background: var(--kd-surface-elevated);
   border-color: var(--kd-border);
   scrollbar-width: none;
 }
 .kube-nav-menu::-webkit-scrollbar { display: none; }
+.kube-nav-menu.has-scroll-right,
+.tm-workspace-nav-inner.has-scroll-right {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+}
+.kube-nav-menu.has-scroll-left,
+.tm-workspace-nav-inner.has-scroll-left {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 32px);
+  mask-image: linear-gradient(to right, transparent, #000 32px);
+}
+.kube-nav-menu.has-scroll-left.has-scroll-right,
+.tm-workspace-nav-inner.has-scroll-left.has-scroll-right {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 36px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 36px), transparent);
+}
 .kube-nav-link {
-  @apply whitespace-nowrap rounded-full border border-transparent px-3 py-1.5 text-sm font-bold transition;
+  @apply whitespace-nowrap rounded-full border border-transparent px-3 py-1.5 text-sm font-bold transition md:px-1.5 md:text-[11px] lg:px-3 lg:text-sm;
   color: var(--kd-text-muted);
 }
 .kube-nav-link:hover {
@@ -722,7 +737,7 @@ html.dark .kube-brand,
   color: var(--kd-text);
 }
 .kube-header-github {
-  @apply hidden whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold shadow-sm transition lg:inline-flex;
+  @apply inline-flex h-9 w-9 shrink-0 items-center justify-center whitespace-nowrap rounded-full text-sm font-bold shadow-sm transition lg:h-auto lg:w-auto lg:gap-1.5 lg:px-4 lg:py-2;
   background: var(--kd-text);
   color: var(--kd-bg);
 }

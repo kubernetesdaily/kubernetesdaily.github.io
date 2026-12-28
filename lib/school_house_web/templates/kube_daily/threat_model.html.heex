@@ -118,9 +118,9 @@
         <!-- Zoom & Viewport Controls -->
         <div class="tm-viewport-controls">
           <button type="button" onclick="adjustZoom(-0.15)" title="Zoom Out (-)" aria-label="Zoom out" class="tm-btn tm-btn--secondary tm-btn--sm">−</button>
-          <span id="zoom-indicator" class="tm-zoom-indicator">100%</span>
+          <button type="button" id="btn-zoom-100" onclick="toggleZoom100()" title="Toggle 100% / Fit" aria-label="Toggle 100 percent zoom or fit to view" class="tm-zoom-indicator-btn"><span id="zoom-indicator" class="tm-zoom-indicator">100%</span></button>
           <button type="button" onclick="adjustZoom(0.15)" title="Zoom In (+)" aria-label="Zoom in" class="tm-btn tm-btn--secondary tm-btn--sm">+</button>
-          <button type="button" onclick="resetZoom()" title="Reset View (0)" class="tm-btn tm-btn--secondary tm-btn--sm">Reset</button>
+          <button type="button" onclick="resetZoom()" title="Fit to View (0)" class="tm-btn tm-btn--secondary tm-btn--sm">Fit</button>
           <button type="button" onclick="toggleFullscreen()" title="Toggle Fullscreen (f)" aria-label="Toggle fullscreen" class="tm-btn tm-btn--secondary tm-btn--sm">⛶</button>
           <button type="button" onclick="toggleShortcutsModal()" title="Keyboard Shortcuts (?)" aria-label="Keyboard shortcuts" class="tm-btn tm-btn--secondary tm-btn--sm">?</button>
 
@@ -2149,6 +2149,10 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
   // Complete Interactive Architecture & Threat Model Engine
   let currentSheet = 'cluster';
   let currentZoom = 1.0;
+  let currentSvgNaturalW = 0;
+  let currentSvgNaturalH = 0;
+  let currentLoadSeq = 0;
+  let isAutoFit = true;
   let currentLevel = 0;
   let currentPriority = 'all';
   let currentStride = 'all';
@@ -2311,25 +2315,52 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
     }
   };
 
+  // Extract natural pixel dimensions from an SVG's viewBox or width/height attrs.
+  function readSvgDimensions(svgEl) {
+    const vb = (svgEl.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number);
+    if (vb.length === 4 && vb[2] > 0 && vb[3] > 0) {
+      return { w: vb[2], h: vb[3] };
+    }
+    const w = parseFloat(svgEl.getAttribute('width')) || svgEl.getBoundingClientRect().width || 1200;
+    const h = parseFloat(svgEl.getAttribute('height')) || svgEl.getBoundingClientRect().height || 800;
+    return { w, h };
+  }
+
   // Load and inline SVG into DOM for 100% interactivity
-  async function loadSvg(sheetKey) {
+  async function loadSvg(sheetKey, opts = {}) {
+    const { autoFit = true } = opts;
     const target = document.getElementById('diagram-svg-target');
     if (!target) return;
+    const loadSeq = ++currentLoadSeq;
 
     try {
       const res = await fetch(sheetUrls[sheetKey].svg);
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const svgText = await res.text();
+      if (loadSeq !== currentLoadSeq) return;
       target.innerHTML = svgText;
 
       const svgEl = target.querySelector('svg');
       if (svgEl) {
+        const dims = readSvgDimensions(svgEl);
+        currentSvgNaturalW = dims.w;
+        currentSvgNaturalH = dims.h;
         svgEl.style.backgroundColor = '';
         svgEl.style.display = 'block';
         svgEl.style.maxWidth = 'none';
+        svgEl.style.minWidth = '0';
+        svgEl.style.minHeight = '0';
+        svgEl.style.height = 'auto';
+        svgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
         attachInteractiveListeners(svgEl);
+        if (autoFit) {
+          fitToViewport();
+        } else {
+          applyZoom();
+        }
       }
     } catch (err) {
+      if (loadSeq !== currentLoadSeq) return;
       console.warn('Inlining SVG failed or offline, using standard vector image fallback:', err);
       target.innerHTML = `<img src="${sheetUrls[sheetKey].svg}" alt="Threat Model" class="tm-diagram-img" />`;
     }
@@ -4178,8 +4209,8 @@ spec:
 
   // Switch between Sheet 1, Sheet 2, Sheet 3, and Sheet 4
   function switchSheet(sheetKey, opts = {}) {
-    if (!sheetUrls[sheetKey]) return;
-    const { focusDiagram = true, silentUrl = false, skipCloseInspector = false } = opts;
+    if (!sheetUrls[sheetKey]) return Promise.resolve();
+    const { focusDiagram = true, silentUrl = false, skipCloseInspector = false, autoFit = true } = opts;
     if (focusDiagram && currentWorkspaceTab !== 'diagram') {
       activateWorkspaceTab('diagram', { updateHash: true, scroll: true });
     }
@@ -4211,13 +4242,13 @@ spec:
     }
 
     if (!skipCloseInspector) closeInspector({ silentUrl });
-    loadSvg(sheetKey);
-    resetZoom();
+    const loadPromise = loadSvg(sheetKey, { autoFit });
     if (!silentUrl) updateUrlParams();
+    return loadPromise;
   }
 
   // Apply Pre-packaged View Scenarios
-  function applyPresetView(viewKey, opts = {}) {
+  async function applyPresetView(viewKey, opts = {}) {
     const { focusDiagram = true, silentUrl = false } = opts;
     const views = window.KUBEDAILY_THREAT_MODEL_DATA ? window.KUBEDAILY_THREAT_MODEL_DATA.views : {};
     const view = views[viewKey];
@@ -4233,16 +4264,17 @@ spec:
     });
 
     if (view.sheet !== currentSheet) {
-      switchSheet(view.sheet, { focusDiagram: false, silentUrl: true, skipCloseInspector: true });
+      await switchSheet(view.sheet, { focusDiagram: false, silentUrl: true, skipCloseInspector: true, autoFit: false });
     }
 
+    isAutoFit = false;
     currentZoom = view.camera.zoom;
     applyZoom();
 
     const pane = document.getElementById('diagram-scroll-pane');
     if (pane) {
-      pane.scrollLeft = Math.abs(view.camera.x);
-      pane.scrollTop = Math.abs(view.camera.y);
+      pane.scrollLeft = Math.abs(view.camera.x) * currentZoom;
+      pane.scrollTop = Math.abs(view.camera.y) * currentZoom;
     }
 
     if (view.level !== undefined) {
@@ -4349,13 +4381,18 @@ spec:
   }
 
   // Zoom & Pan Engine
-  function adjustZoom(delta) {
-    currentZoom = Math.min(Math.max(0.4, currentZoom + delta), 2.5);
-    applyZoom();
+  function computeFitZoom() {
+    const pane = document.getElementById('diagram-scroll-pane');
+    if (!pane || !currentSvgNaturalW) return 1.0;
+    const cs = getComputedStyle(pane);
+    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const availableW = Math.max(240, pane.clientWidth - padX);
+    return Math.min(1.0, Math.max(0.08, availableW / currentSvgNaturalW));
   }
 
-  function resetZoom() {
-    currentZoom = 1.0;
+  function fitToViewport() {
+    isAutoFit = true;
+    currentZoom = computeFitZoom();
     applyZoom();
     const pane = document.getElementById('diagram-scroll-pane');
     if (pane) {
@@ -4364,10 +4401,37 @@ spec:
     }
   }
 
+  function toggleZoom100() {
+    const fit = computeFitZoom();
+    if (Math.abs(currentZoom - 1.0) < 0.02 && fit < 0.98) {
+      fitToViewport();
+    } else {
+      isAutoFit = false;
+      currentZoom = 1.0;
+      applyZoom();
+    }
+  }
+
+  function adjustZoom(delta) {
+    isAutoFit = false;
+    const minZoom = Math.min(0.4, Math.max(0.08, computeFitZoom() * 0.75));
+    currentZoom = Math.min(Math.max(minZoom, currentZoom + delta), 2.5);
+    applyZoom();
+  }
+
+  function resetZoom() {
+    fitToViewport();
+  }
+
   function applyZoom() {
     const wrapper = document.getElementById('diagram-scalable-wrapper');
+    const svgEl = document.querySelector('#diagram-svg-target svg');
     const indicator = document.getElementById('zoom-indicator');
-    if (wrapper) {
+    if (svgEl && currentSvgNaturalW > 0) {
+      if (wrapper) wrapper.style.transform = '';
+      svgEl.style.width = `${Math.round(currentSvgNaturalW * currentZoom)}px`;
+      svgEl.style.height = 'auto';
+    } else if (wrapper) {
       wrapper.style.transform = `scale(${currentZoom})`;
     }
     if (indicator) {
@@ -4430,7 +4494,7 @@ spec:
       if (pngLink) { pngLink.href = data.png; pngLink.download = `${targetSheet}.png`; }
     }
 
-    await loadSvg(targetSheet);
+    await loadSvg(targetSheet, { autoFit: !view });
 
     if (level !== null && !isNaN(parseInt(level, 10))) {
       setLevel(parseInt(level, 10));
@@ -5506,5 +5570,8 @@ set -euo pipefail
     initPlaybooks();
     initIncidentRunbooks();
     checkUrlParams();
+    window.addEventListener('resize', () => {
+      if (isAutoFit && currentSvgNaturalW > 0) fitToViewport();
+    }, { passive: true });
   });
 </script>
