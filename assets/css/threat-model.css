@@ -445,6 +445,10 @@ html.dark,
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
+.tm-btn[hidden] {
+  display: none;
+}
+
 .tm-btn:hover {
   background: var(--tm-accent-hover);
 }
@@ -537,8 +541,8 @@ html.dark,
    Diagram Toolbar & Collapsible Filters/Presets Panel
    ========================================================================== */
 .tm-toolbar {
-  margin-bottom: 0.75rem;
-  padding: 0.65rem 0.8rem;
+  margin-bottom: 0.7rem;
+  padding: 0.55rem 0.7rem;
   border-radius: 0.75rem;
   background: var(--tm-bg-card);
   border: 1px solid var(--tm-border);
@@ -548,17 +552,17 @@ html.dark,
 .tm-toolbar-primary {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.5rem;
   justify-content: space-between;
   align-items: center;
 }
 
 .tm-sheet-tabs {
   display: flex;
-  gap: 0.3rem;
+  gap: 0.22rem;
   flex-wrap: wrap;
-  padding: 0.2rem;
-  border-radius: 0.55rem;
+  padding: 0.18rem;
+  border-radius: 0.52rem;
   background: var(--tm-bg-elevated);
   border: 1px solid var(--tm-border);
 }
@@ -566,11 +570,11 @@ html.dark,
 .tm-sheet-tab {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.36rem 0.7rem;
-  font-size: 0.78rem;
+  gap: 0.35rem;
+  padding: 0.34rem 0.58rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  border-radius: 0.42rem;
+  border-radius: 0.4rem;
   border: 1px solid transparent;
   background: transparent;
   color: var(--tm-text-body);
@@ -627,11 +631,11 @@ html.dark,
 }
 
 .tm-search-input {
-  font-size: 0.8rem;
-  padding: 0.38rem 1.85rem 0.38rem 0.7rem;
-  border-radius: 0.5rem;
+  font-size: 0.78rem;
+  padding: 0.34rem 1.7rem 0.34rem 0.65rem;
+  border-radius: 0.48rem;
   border: 1px solid var(--tm-border-strong);
-  width: 220px;
+  width: 185px;
   max-width: 100%;
   background: var(--tm-bg-elevated);
   color: var(--tm-text-head);
@@ -1298,6 +1302,7 @@ html.dark #diagram-scroll-pane svg,
 
 .tm-drawer-header-actions {
   display: flex;
+  flex-wrap: nowrap;
   gap: 0.3rem;
   align-items: center;
   flex-shrink: 0;
@@ -1305,9 +1310,10 @@ html.dark #diagram-scroll-pane svg,
 
 .tm-drawer-tabs {
   display: flex;
+  justify-content: space-between;
   border-bottom: 1px solid var(--tm-border);
   background: var(--tm-bg-card);
-  padding: 0 0.4rem;
+  padding: 0 0.35rem;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -1317,9 +1323,9 @@ html.dark #diagram-scroll-pane svg,
 }
 
 .drawer-tab-btn {
-  flex: 1;
-  padding: 0.62rem 0.5rem;
-  font-size: 0.75rem;
+  flex: 1 0 auto;
+  padding: 0.58rem 0.42rem;
+  font-size: 0.72rem;
   font-weight: 700;
   color: var(--tm-text-muted);
   border: none;

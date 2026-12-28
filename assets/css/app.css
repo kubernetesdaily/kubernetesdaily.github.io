@@ -786,21 +786,21 @@ html.dark .kube-brand,
   color: #ffffff;
   text-decoration-color: #c4b5fd;
 }
-.kube-home-hero .kube-button-soft {
-  background: rgba(139, 92, 246, 0.22);
-  color: #ddd6fe;
-  border-color: rgba(167, 139, 250, 0.48);
-}
-.kube-home-hero .kube-button-soft:hover {
-  background: rgba(139, 92, 246, 0.35);
-  color: #ffffff;
-}
 .kube-home-hero .kube-button {
   background: #7c3aed;
   color: #ffffff;
 }
 .kube-home-hero .kube-button:hover {
   background: #6d28d9;
+}
+.kube-home-hero .kube-button.kube-button-soft {
+  background: rgba(139, 92, 246, 0.2);
+  color: #ddd6fe;
+  border: 1px solid rgba(167, 139, 250, 0.48);
+}
+.kube-home-hero .kube-button.kube-button-soft:hover {
+  background: rgba(139, 92, 246, 0.32);
+  color: #ffffff;
 }
 .kube-threat-spotlight .kube-button {
   background: #7c3aed;
@@ -934,11 +934,11 @@ html.dark .kube-brand,
 .kube-image-group-heading h2 { @apply mt-1 text-2xl font-extrabold text-heavy dark:text-heavy-dark; }
 .kube-image-group-heading > span { @apply text-sm font-semibold text-lighter; }
 .kube-image-grid { @apply mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3; }
-.kube-image-card { @apply rounded-xl border p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md; background: var(--kd-surface); border-color: var(--kd-border); }
+.kube-image-card { @apply min-w-0 overflow-hidden rounded-xl border p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md; background: var(--kd-surface); border-color: var(--kd-border); }
 .kube-image-card:hover { border-color: var(--kd-accent-border); }
-.kube-image-card-top { @apply flex items-center justify-between gap-3 text-xs text-lighter; }
-.kube-image-card-top code { @apply truncate rounded bg-brand-gray-100 px-2 py-1 dark:bg-brand-gray-700; }
-.kube-image-card-top > span { @apply whitespace-nowrap font-semibold; }
+.kube-image-card-top { @apply flex min-w-0 items-center justify-between gap-3 text-xs text-lighter; }
+.kube-image-card-top code { @apply min-w-0 max-w-full truncate rounded bg-brand-gray-100 px-2 py-1 dark:bg-brand-gray-800; }
+.kube-image-card-top > span { @apply shrink-0 whitespace-nowrap font-semibold; }
 .kube-image-card h3 { @apply mt-5 break-all text-lg font-extrabold text-heavy dark:text-heavy-dark; }
 .kube-image-card-meta { @apply mt-5 flex flex-col gap-3 text-sm text-light dark:text-light-dark; }
 .kube-image-card-meta > div { @apply flex flex-wrap gap-2; }
@@ -950,55 +950,7 @@ html.dark .kube-brand,
 .kube-home-copy h1 span { @apply text-brand-purple-100; }
 .kube-home-copy > p { @apply mt-6 max-w-2xl text-lg leading-relaxed text-brand-gray-300 sm:text-xl; }
 .kube-home-copy .kube-kicker { @apply text-brand-purple-100; }
-.kube-home-copy .kube-button-soft {
-  background: var(--kd-accent-soft);
-  color: var(--kd-accent-text);
-  border: 1px solid var(--kd-accent-border);
-}
-.kube-button-soft:hover {
-  background: rgba(139, 92, 246, 0.28);
-  color: var(--kd-text);
-}
-.kube-hero-link {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.4rem 0.25rem;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #cbd5e1;
-  text-decoration: underline;
-  text-decoration-color: rgba(196, 181, 253, 0.45);
-  text-underline-offset: 0.3em;
-  transition: color 0.15s ease, text-decoration-color 0.15s ease;
-}
-.kube-hero-link:hover {
-  color: #ffffff;
-  text-decoration-color: #c4b5fd;
-}
-.kube-home-hero .kube-button-soft {
-  background: rgba(139, 92, 246, 0.22);
-  color: #ddd6fe;
-  border-color: rgba(167, 139, 250, 0.48);
-}
-.kube-home-hero .kube-button-soft:hover {
-  background: rgba(139, 92, 246, 0.35);
-  color: #ffffff;
-}
-.kube-home-hero .kube-button {
-  background: #7c3aed;
-  color: #ffffff;
-}
-.kube-home-hero .kube-button:hover {
-  background: #6d28d9;
-}
-.kube-threat-spotlight .kube-button {
-  background: #7c3aed;
-  color: #ffffff;
-}
-.kube-threat-spotlight .kube-button:hover {
-  background: #6d28d9;
-}
-.kube-button-outline { @apply border-brand-gray-500 bg-transparent text-white hover:bg-white hover:text-heavy; }
+.kube-home-copy .kube-button-outline { @apply border-brand-gray-500 bg-transparent text-white hover:bg-white hover:text-heavy; }
 .kube-home-proof { @apply mt-10 grid max-w-2xl grid-cols-2 gap-4 border-t border-brand-gray-700 pt-5 sm:grid-cols-4; }
 .kube-home-proof div { @apply flex flex-col; }
 .kube-home-proof strong { @apply text-2xl font-extrabold text-white; }
