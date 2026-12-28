@@ -502,12 +502,12 @@ html.dark,
 }
 
 .tm-btn--success {
-  background: #059669;
+  background: #047857;
   color: #ffffff;
 }
 
 .tm-btn--success:hover {
-  background: #047857;
+  background: #065f46;
 }
 
 .tm-btn--mitre {
@@ -520,12 +520,12 @@ html.dark,
 }
 
 .tm-btn--info {
-  background: #0284c7;
+  background: #0369a1;
   color: #ffffff;
 }
 
 .tm-btn--info:hover {
-  background: #0369a1;
+  background: #075985;
 }
 
 .tm-btn--amber {
@@ -932,9 +932,9 @@ html.dark,
 .pri-pill-btn--medium { background: var(--tm-medium-bg); color: var(--tm-medium); border-color: var(--tm-medium-border); }
 .pri-pill-btn--info { background: var(--tm-info-bg); color: var(--tm-info); border-color: var(--tm-info-border); }
 .pri-pill-btn--critical.active { background: #dc2626; color: #ffffff; border-color: #dc2626; }
-.pri-pill-btn--high.active { background: #ea580c; color: #ffffff; border-color: #ea580c; }
-.pri-pill-btn--medium.active { background: #ca8a04; color: #ffffff; border-color: #ca8a04; }
-.pri-pill-btn--info.active { background: #0284c7; color: #ffffff; border-color: #0284c7; }
+.pri-pill-btn--high.active { background: #c2410c; color: #ffffff; border-color: #c2410c; }
+.pri-pill-btn--medium.active { background: #eab308; color: #14111d; border-color: #eab308; }
+.pri-pill-btn--info.active { background: #0369a1; color: #ffffff; border-color: #0369a1; }
 
 .flow-pill-btn--ingress { background: var(--tm-critical-bg); color: var(--tm-critical); border-color: var(--tm-critical-border); }
 .flow-pill-btn--egress { background: var(--tm-info-bg); color: var(--tm-info); border-color: var(--tm-info-border); }
@@ -1219,6 +1219,10 @@ html.dark,
 .tm-toolbar-engine-btn.active {
   background: var(--tm-accent);
   color: var(--tm-accent-fg);
+}
+
+#diagram-scroll-pane svg {
+  background-color: #ffffff;
 }
 
 html.dark #diagram-scroll-pane svg,

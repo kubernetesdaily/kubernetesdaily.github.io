@@ -314,7 +314,7 @@
       <div class="tm-drawer-body">
 
         <!-- Tab 1: Overview -->
-        <div id="drawer-content-overview">
+        <div id="drawer-content-overview" class="tm-drawer-tab-panel is-active">
           <div>
             <h4 class="tm-drawer-section-title">Overview &amp; Context</h4>
             <p id="drawer-overview-text" class="tm-drawer-text"></p>
@@ -573,7 +573,7 @@
 
     <!-- Interactive Attack Chains & Exploit Scenarios (P1–P6) -->
     <div class="tm-section">
-      <div>
+      <div class="tm-section-header">
         <div>
           <h3 class="tm-section-subtitle">
             Attack Chains &amp; Exploit Narratives (P1–P6)
@@ -919,7 +919,7 @@
 
     <!-- Packet & Identity Flow Checkpoints (6 Stages) -->
     <div class="tm-section">
-      <div>
+      <div class="tm-section-header">
         <div>
           <h3 class="tm-section-subtitle">
             API Request &amp; Packet Flow Checkpoints (6 Stages)
@@ -1324,10 +1324,10 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
             </div>
           </div>
           <div class="tm-card-actions-main">
-            <button onclick="inspectCardPolicy(1, 'disallow-privileged-containers')" class="tm-btn tm-btn--secondary tm-btn--sm tm-btn--block">
+            <button onclick="inspectCardPolicy(1, 'disallow-privileged-containers')" class="tm-btn tm-btn--secondary tm-btn--sm">
               ⚡ Inspect in Drawer
             </button>
-            <button onclick="copyCardPolicy(1)" title="Copy snippet" class="tm-btn tm-btn--secondary tm-btn--sm">
+            <button onclick="copyCardPolicy(1, this)" title="Copy snippet" class="tm-btn tm-btn--secondary tm-btn--sm">
               📋
             </button>
           </div>
@@ -1365,10 +1365,10 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
             </div>
           </div>
           <div class="tm-card-actions-main">
-            <button onclick="inspectCardPolicy(2, 'require-ro-rootfs')" class="tm-btn tm-btn--secondary tm-btn--sm tm-btn--block">
+            <button onclick="inspectCardPolicy(2, 'require-ro-rootfs')" class="tm-btn tm-btn--secondary tm-btn--sm">
               ⚡ Inspect in Drawer
             </button>
-            <button onclick="copyCardPolicy(2)" title="Copy snippet" class="tm-btn tm-btn--secondary tm-btn--sm">
+            <button onclick="copyCardPolicy(2, this)" title="Copy snippet" class="tm-btn tm-btn--secondary tm-btn--sm">
               📋
             </button>
           </div>
@@ -1407,10 +1407,10 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
             </div>
           </div>
           <div class="tm-card-actions-main">
-            <button onclick="inspectCardPolicy(3, 'verify-image-signatures')" class="tm-btn tm-btn--secondary tm-btn--sm tm-btn--block">
+            <button onclick="inspectCardPolicy(3, 'verify-image-signatures')" class="tm-btn tm-btn--secondary tm-btn--sm">
               ⚡ Inspect in Drawer
             </button>
-            <button onclick="copyCardPolicy(3)" title="Copy snippet" class="tm-btn tm-btn--secondary tm-btn--sm">
+            <button onclick="copyCardPolicy(3, this)" title="Copy snippet" class="tm-btn tm-btn--secondary tm-btn--sm">
               📋
             </button>
           </div>
@@ -1446,10 +1446,10 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
             </div>
           </div>
           <div class="tm-card-actions-main">
-            <button onclick="inspectCardPolicy(4, 'restrict-sa-token-automount')" class="tm-btn tm-btn--secondary tm-btn--sm tm-btn--block">
+            <button onclick="inspectCardPolicy(4, 'restrict-sa-token-automount')" class="tm-btn tm-btn--secondary tm-btn--sm">
               ⚡ Inspect in Drawer
             </button>
-            <button onclick="copyCardPolicy(4)" title="Copy snippet" class="tm-btn tm-btn--secondary tm-btn--sm">
+            <button onclick="copyCardPolicy(4, this)" title="Copy snippet" class="tm-btn tm-btn--secondary tm-btn--sm">
               📋
             </button>
           </div>
@@ -1488,10 +1488,10 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
             </div>
           </div>
           <div class="tm-card-actions-main">
-            <button onclick="inspectCardPolicy(5, 'block-cloud-metadata-imds')" class="tm-btn tm-btn--secondary tm-btn--sm tm-btn--block">
+            <button onclick="inspectCardPolicy(5, 'block-cloud-metadata-imds')" class="tm-btn tm-btn--secondary tm-btn--sm">
               ⚡ Inspect in Drawer
             </button>
-            <button onclick="copyCardPolicy(5)" title="Copy snippet" class="tm-btn tm-btn--secondary tm-btn--sm">
+            <button onclick="copyCardPolicy(5, this)" title="Copy snippet" class="tm-btn tm-btn--secondary tm-btn--sm">
               📋
             </button>
           </div>
@@ -1528,10 +1528,10 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
             </div>
           </div>
           <div class="tm-card-actions-main">
-            <button onclick="inspectCardPolicy(6, 'require-non-root-user')" class="tm-btn tm-btn--secondary tm-btn--sm tm-btn--block">
+            <button onclick="inspectCardPolicy(6, 'require-non-root-user')" class="tm-btn tm-btn--secondary tm-btn--sm">
               ⚡ Inspect in Drawer
             </button>
-            <button onclick="copyCardPolicy(6)" title="Copy snippet" class="tm-btn tm-btn--secondary tm-btn--sm">
+            <button onclick="copyCardPolicy(6, this)" title="Copy snippet" class="tm-btn tm-btn--secondary tm-btn--sm">
               📋
             </button>
           </div>
@@ -1570,10 +1570,10 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
             </div>
           </div>
           <div class="tm-card-actions-main">
-            <button onclick="inspectCardPolicy(7, 'drop-all-capabilities')" class="tm-btn tm-btn--secondary tm-btn--sm tm-btn--block">
+            <button onclick="inspectCardPolicy(7, 'drop-all-capabilities')" class="tm-btn tm-btn--secondary tm-btn--sm">
               ⚡ Inspect in Drawer
             </button>
-            <button onclick="copyCardPolicy(7)" title="Copy snippet" class="tm-btn tm-btn--secondary tm-btn--sm">
+            <button onclick="copyCardPolicy(7, this)" title="Copy snippet" class="tm-btn tm-btn--secondary tm-btn--sm">
               📋
             </button>
           </div>
@@ -1610,10 +1610,10 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
             </div>
           </div>
           <div class="tm-card-actions-main">
-            <button onclick="inspectCardPolicy(8, 'generate-default-deny-netpol')" class="tm-btn tm-btn--secondary tm-btn--sm tm-btn--block">
+            <button onclick="inspectCardPolicy(8, 'generate-default-deny-netpol')" class="tm-btn tm-btn--secondary tm-btn--sm">
               ⚡ Inspect in Drawer
             </button>
-            <button onclick="copyCardPolicy(8)" title="Copy snippet" class="tm-btn tm-btn--secondary tm-btn--sm">
+            <button onclick="copyCardPolicy(8, this)" title="Copy snippet" class="tm-btn tm-btn--secondary tm-btn--sm">
               📋
             </button>
           </div>
@@ -1831,7 +1831,7 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
           <button onclick="downloadPlaybookScript()" class="tm-btn tm-btn--danger">
             ⬇ Download Lab Script (.sh)
           </button>
-          <button onclick="copyPlaybookScript()" class="tm-btn tm-btn--secondary">
+          <button onclick="copyPlaybookScript(this)" class="tm-btn tm-btn--secondary">
             📋 Copy Lab Shell
           </button>
         </div>
@@ -1899,7 +1899,7 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
         </div>
 
         <!-- Terminal / Shell Script Viewer -->
-        <div>
+        <div class="tm-code-block">
           <div class="tm-code-bar">
             <div class="tm-meta-group">
               <span class="tm-dot tm-dot--red"></span>
@@ -1907,7 +1907,7 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
               <span class="tm-dot tm-dot--green"></span>
               <span id="playbook-terminal-title" class="tm-code-title">lab-p1-redteam.sh</span>
             </div>
-            <button onclick="copyPlaybookScript()" class="tm-btn tm-btn--secondary tm-btn--xs">
+            <button onclick="copyPlaybookScript(this)" class="tm-btn tm-btn--secondary tm-btn--xs">
               📋 Copy Shell
             </button>
           </div>
@@ -1966,7 +1966,7 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
             <button onclick="downloadSecurityBundle('BUNDLE-KYVERNO')" class="tm-btn tm-btn--sm">
               ⬇ Download YAML
             </button>
-            <button onclick="copySecurityBundle('BUNDLE-KYVERNO')" title="Copy YAML to clipboard" class="tm-btn tm-btn--secondary tm-btn--sm">
+            <button onclick="copySecurityBundle('BUNDLE-KYVERNO', this)" title="Copy YAML to clipboard" class="tm-btn tm-btn--secondary tm-btn--sm">
               📋
             </button>
             <button onclick="inspectBundleComponents('BUNDLE-KYVERNO')" title="Inspect in Drawer" class="tm-btn tm-btn--secondary tm-btn--sm">
@@ -1996,7 +1996,7 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
             <button onclick="downloadSecurityBundle('BUNDLE-CEL')" class="tm-btn tm-btn--amber tm-btn--sm">
               ⬇ Download YAML
             </button>
-            <button onclick="copySecurityBundle('BUNDLE-CEL')" title="Copy YAML to clipboard" class="tm-btn tm-btn--secondary tm-btn--sm">
+            <button onclick="copySecurityBundle('BUNDLE-CEL', this)" title="Copy YAML to clipboard" class="tm-btn tm-btn--secondary tm-btn--sm">
               📋
             </button>
             <button onclick="inspectBundleComponents('BUNDLE-CEL')" title="Inspect in Drawer" class="tm-btn tm-btn--secondary tm-btn--sm">
@@ -2026,7 +2026,7 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
             <button onclick="downloadSecurityBundle('BUNDLE-NETPOL')" class="tm-btn tm-btn--success tm-btn--sm">
               ⬇ Download YAML
             </button>
-            <button onclick="copySecurityBundle('BUNDLE-NETPOL')" title="Copy YAML to clipboard" class="tm-btn tm-btn--secondary tm-btn--sm">
+            <button onclick="copySecurityBundle('BUNDLE-NETPOL', this)" title="Copy YAML to clipboard" class="tm-btn tm-btn--secondary tm-btn--sm">
               📋
             </button>
             <button onclick="inspectBundleComponents('BUNDLE-NETPOL')" title="Inspect in Drawer" class="tm-btn tm-btn--secondary tm-btn--sm">
@@ -2055,7 +2055,7 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
             <button onclick="downloadSecurityBundle('BUNDLE-FALCO')" class="tm-btn tm-btn--danger tm-btn--sm">
               ⬇ Download YAML
             </button>
-            <button onclick="copySecurityBundle('BUNDLE-FALCO')" title="Copy YAML to clipboard" class="tm-btn tm-btn--secondary tm-btn--sm">
+            <button onclick="copySecurityBundle('BUNDLE-FALCO', this)" title="Copy YAML to clipboard" class="tm-btn tm-btn--secondary tm-btn--sm">
               📋
             </button>
             <button onclick="inspectBundleComponents('BUNDLE-FALCO')" title="Inspect in Drawer" class="tm-btn tm-btn--secondary tm-btn--sm">
@@ -2084,7 +2084,7 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
             <button onclick="downloadSecurityBundle('BUNDLE-CIS')" class="tm-btn tm-btn--sm">
               ⬇ Download YAML
             </button>
-            <button onclick="copySecurityBundle('BUNDLE-CIS')" title="Copy YAML to clipboard" class="tm-btn tm-btn--secondary tm-btn--sm">
+            <button onclick="copySecurityBundle('BUNDLE-CIS', this)" title="Copy YAML to clipboard" class="tm-btn tm-btn--secondary tm-btn--sm">
               📋
             </button>
             <button onclick="inspectBundleComponents('BUNDLE-CIS')" title="Inspect in Drawer" class="tm-btn tm-btn--secondary tm-btn--sm">
@@ -2116,7 +2116,7 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
           <button onclick="downloadRunbookScript()" class="tm-btn tm-btn--danger">
             ⬇ Download Runbook (.sh)
           </button>
-          <button onclick="copyAllRunbookSteps()" class="tm-btn tm-btn--secondary">
+          <button onclick="copyAllRunbookSteps(this)" class="tm-btn tm-btn--secondary">
             📋 Copy All Steps
           </button>
         </div>
@@ -2324,6 +2324,7 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
 
       const svgEl = target.querySelector('svg');
       if (svgEl) {
+        svgEl.style.backgroundColor = '';
         svgEl.style.display = 'block';
         svgEl.style.maxWidth = 'none';
         attachInteractiveListeners(svgEl);
@@ -3798,13 +3799,18 @@ spec:
     return fullText.split('\n').slice(0, maxLines).join('\n') + '\n...';
   }
 
-  function copyCardPolicy(cardIdx) {
+  function copyCardPolicy(cardIdx, btn) {
     const codeEl = document.getElementById(`card-code-${cardIdx}`);
+    const target = btn || null;
     if (codeEl) {
       navigator.clipboard.writeText(codeEl.textContent).then(() => {
-        const origText = event.target.textContent;
-        event.target.textContent = '✅';
-        setTimeout(() => { event.target.textContent = origText; }, 1800);
+        if (target) {
+          const origText = target.textContent;
+          target.textContent = '✅';
+          setTimeout(() => { target.textContent = origText; }, 1800);
+        } else {
+          showToast('Copied to clipboard!');
+        }
       });
     }
   }
@@ -4569,7 +4575,10 @@ spec:
   let scorecardRemediationEngine = 'kyverno';
 
   function initScorecard() {
-    const rawSaved = localStorage.getItem('kubedaily_scorecard_checks');
+    let rawSaved = null;
+    try {
+      rawSaved = localStorage.getItem('kubedaily_scorecard_checks');
+    } catch {}
     if (rawSaved) {
       try {
         scorecardCheckedState = JSON.parse(rawSaved) || {};
@@ -4663,7 +4672,9 @@ spec:
 
   function toggleScorecardCheck(id) {
     scorecardCheckedState[id] = !scorecardCheckedState[id];
-    localStorage.setItem('kubedaily_scorecard_checks', JSON.stringify(scorecardCheckedState));
+    try {
+      localStorage.setItem('kubedaily_scorecard_checks', JSON.stringify(scorecardCheckedState));
+    } catch {}
 
     const row = document.getElementById(`scorecard-row-${id}`);
     const box = document.getElementById(`scorecard-box-${id}`);
@@ -4791,7 +4802,9 @@ spec:
       }
     });
 
-    localStorage.setItem('kubedaily_scorecard_checks', JSON.stringify(scorecardCheckedState));
+    try {
+      localStorage.setItem('kubedaily_scorecard_checks', JSON.stringify(scorecardCheckedState));
+    } catch {}
     renderScorecardItems();
     updateScorecardStats();
   }
@@ -5223,13 +5236,18 @@ This audit report evaluates the cluster against 20 critical security controls ac
     locateAndInspect(pb.scenarioKey, pb.scenarioKey.toUpperCase());
   }
 
-  function copyPlaybookScript() {
+  function copyPlaybookScript(btn) {
     const codeEl = document.getElementById('playbook-script-code');
+    const target = btn || null;
     if (codeEl) {
       navigator.clipboard.writeText(codeEl.textContent).then(() => {
-        const orig = event.target.textContent;
-        event.target.textContent = '✅ Copied!';
-        setTimeout(() => { event.target.textContent = orig; }, 1800);
+        if (target) {
+          const orig = target.textContent;
+          target.textContent = '✅ Copied!';
+          setTimeout(() => { target.textContent = orig; }, 1800);
+        } else {
+          showToast('Copied to clipboard!');
+        }
       });
     }
   }
@@ -5270,15 +5288,20 @@ This audit report evaluates the cluster against 20 critical security controls ac
     URL.revokeObjectURL(url);
   }
 
-  function copySecurityBundle(bundleId) {
+  function copySecurityBundle(bundleId, btn) {
     if (!window.KUBEDAILY_SECURITY_BUNDLES) return;
     const bundle = window.KUBEDAILY_SECURITY_BUNDLES.find(b => b.id === bundleId);
     if (!bundle) return;
+    const target = btn || null;
 
     navigator.clipboard.writeText(bundle.manifest).then(() => {
-      const orig = event.target.textContent;
-      event.target.textContent = '✅';
-      setTimeout(() => { event.target.textContent = orig; }, 1800);
+      if (target) {
+        const orig = target.textContent;
+        target.textContent = '✅';
+        setTimeout(() => { target.textContent = orig; }, 1800);
+      } else {
+        showToast('Copied to clipboard!');
+      }
     });
   }
 
@@ -5352,7 +5375,7 @@ This audit report evaluates the cluster against 20 critical security controls ac
         <div class="tm-code-block tm-runbook-step">
           <div class="tm-code-bar">
             <span class="tm-code-title tm-code-title--accent">${st.title}</span>
-            <button onclick="copyRunbookStepText(${idx})" class="tm-code-action-btn">
+            <button onclick="copyRunbookStepText(${idx}, this)" class="tm-code-action-btn">
               Copy Command
             </button>
           </div>
@@ -5396,21 +5419,27 @@ This audit report evaluates the cluster against 20 critical security controls ac
     `;
   }
 
-  function copyRunbookStepText(stepIdx) {
+  function copyRunbookStepText(stepIdx, btn) {
     const codeEl = document.getElementById(`runbook-step-code-${stepIdx}`);
+    const target = btn || null;
     if (codeEl) {
       navigator.clipboard.writeText(codeEl.textContent).then(() => {
-        const orig = event.target.textContent;
-        event.target.textContent = '✅ Copied!';
-        setTimeout(() => { event.target.textContent = orig; }, 1800);
+        if (target) {
+          const orig = target.textContent;
+          target.textContent = '✅ Copied!';
+          setTimeout(() => { target.textContent = orig; }, 1800);
+        } else {
+          showToast('Copied to clipboard!');
+        }
       });
     }
   }
 
-  function copyAllRunbookSteps() {
+  function copyAllRunbookSteps(btn) {
     if (!window.KUBEDAILY_INCIDENT_RUNBOOKS) return;
     const rb = window.KUBEDAILY_INCIDENT_RUNBOOKS[currentRunbookIdx];
     if (!rb) return;
+    const target = btn || null;
 
     let fullScript = `#!/usr/bin/env bash
 # ==============================================================================
@@ -5428,9 +5457,13 @@ set -euo pipefail
     });
 
     navigator.clipboard.writeText(fullScript).then(() => {
-      const orig = event.target.textContent;
-      event.target.textContent = '✅ All Steps Copied!';
-      setTimeout(() => { event.target.textContent = orig; }, 1800);
+      if (target) {
+        const orig = target.textContent;
+        target.textContent = '✅ All Steps Copied!';
+        setTimeout(() => { target.textContent = orig; }, 1800);
+      } else {
+        showToast('All steps copied to clipboard!');
+      }
     });
   }
 
