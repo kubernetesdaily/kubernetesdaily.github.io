@@ -2,6 +2,7 @@
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
 @import "flag-icons/css/flag-icons.min.css";
+@import "./threat-model.css";
 
 .kube-contribute-link { display: block; margin-top: 1rem; text-decoration: underline; text-underline-offset: .2em; }
 .kube-markdown h2, .kube-markdown h3 { scroll-margin-top: 6rem; }
