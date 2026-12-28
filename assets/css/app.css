@@ -555,8 +555,51 @@ code.inline {
   transition: none !important;
 }
 
-body, body * {
-  transition: background-color 0.25s ease, color 0.25s ease;
+body {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Unified KubeDaily Design System Tokens (Deep Slate-Violet + Vivid Violet) */
+:root {
+  --kd-bg: #f7f5fb;
+  --kd-surface: #ffffff;
+  --kd-surface-subtle: #f2eff8;
+  --kd-surface-elevated: #f0edf7;
+  --kd-border: #e2dced;
+  --kd-border-strong: #cbc1de;
+  --kd-text: #1a1526;
+  --kd-text-muted: #59506b;
+  --kd-text-subtle: #6d6382;
+  --kd-accent: #6d28d9;
+  --kd-accent-hover: #5b21b6;
+  --kd-accent-soft: #ede9fe;
+  --kd-accent-border: #c4b5fd;
+  --kd-accent-fg: #ffffff;
+  --kd-accent-text: #6d28d9;
+  --kd-code-bg: #14111d;
+  --kd-code-fg: #7dd3fc;
+  --kd-header-height: 64px;
+}
+
+html.dark,
+.dark {
+  --kd-bg: #181423;
+  --kd-surface: #1d192a;
+  --kd-surface-subtle: #14111d;
+  --kd-surface-elevated: #252035;
+  --kd-border: #342d49;
+  --kd-border-strong: #483e66;
+  --kd-text: #f8f7fc;
+  --kd-text-muted: #b9b2c9;
+  --kd-text-subtle: #938aa8;
+  --kd-accent: #7c3aed;
+  --kd-accent-hover: #6d28d9;
+  --kd-accent-soft: rgba(139, 92, 246, 0.18);
+  --kd-accent-border: rgba(167, 139, 250, 0.42);
+  --kd-accent-fg: #ffffff;
+  --kd-accent-text: #c4b5fd;
+  --kd-code-bg: #0d0b14;
+  --kd-code-fg: #7dd3fc;
 }
 
 #pick-up-phone {
@@ -611,11 +654,7 @@ html { scroll-padding-top: 160px; }
 .kube-directory-more { display: flex; justify-content: center; margin-top: 2rem; }
 .kube-directory-more [hidden] { display: none; }
 .kube-stars-image { width: auto; max-width: 110px; height: 20px; }
-.kube-code-wrapper { position: relative; margin-top: 1.5rem; }
-.kube-code-wrapper pre { padding-top: 3.5rem; }
-.kube-copy-code { position: absolute; top: .65rem; right: .65rem; background: #392e48; color: #fff; border: 1px solid #827091; border-radius: 6px; padding: .3rem .65rem; font-size: .75rem; }
-.kube-copy-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.kube-nav-menu .kube-nav-link[aria-current="page"], .dark .kube-nav-menu .kube-nav-link[aria-current="page"] { background: #ede9fe; color: #5b21b6; }
+.kube-nav-menu .kube-nav-link[aria-current="page"], .dark .kube-nav-menu .kube-nav-link[aria-current="page"] { background: var(--kd-accent-soft); color: var(--kd-accent-text); border-color: var(--kd-accent-border); }
 .dark .kube-start-section { background: #18131f; }
 .dark .kube-learning-card, .dark .kube-home-search { background: #241d2d; border-color: #44354f; color: #f3eefa; }
 .dark .kube-learning-card p, .dark .kube-home-search p { color: #c3b8ce; }
@@ -644,8 +683,103 @@ html { scroll-padding-top: 160px; }
 .kube-hero h1 span { @apply text-purple; }
 .kube-hero > div > p { @apply mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-light sm:text-xl; }
 .kube-kicker, .kube-label { @apply font-bold uppercase tracking-wider text-purple; font-size: .72rem; }
-.kube-button { @apply inline-flex rounded-md bg-purple px-6 py-3 font-bold text-white no-underline transition hover:bg-brand-purple-800; }
-.kube-button-outline { @apply border border-brand-purple-300 bg-white text-purple hover:text-white; }
+.kube-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 0.5rem;
+  background: var(--kd-accent);
+  border: 1px solid transparent;
+  padding: 0.65rem 1.25rem;
+  font-weight: 700;
+  color: var(--kd-accent-fg);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.kube-button:hover { background: var(--kd-accent-hover); }
+.kube-button-secondary {
+  background: var(--kd-surface);
+  color: var(--kd-text);
+  border: 1px solid var(--kd-border-strong);
+}
+.kube-button-secondary:hover {
+  background: var(--kd-surface-elevated);
+  border-color: var(--kd-accent-border);
+  color: var(--kd-text);
+}
+.kube-button-outline {
+  background: transparent;
+  color: var(--kd-accent-text);
+  border: 1px solid var(--kd-accent-border);
+}
+.kube-button-outline:hover {
+  background: var(--kd-accent-soft);
+  color: var(--kd-text);
+}
+.kube-section-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--kd-accent-soft);
+  color: var(--kd-accent-text);
+  border: 1px solid var(--kd-accent-border);
+}
+.kube-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.3;
+  background: var(--kd-surface-elevated);
+  color: var(--kd-text-muted);
+  border: 1px solid var(--kd-border);
+  white-space: nowrap;
+}
+.kube-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82em;
+  padding: 0.12rem 0.38rem;
+  border-radius: 0.3rem;
+  background: var(--kd-surface-elevated);
+  color: var(--kd-accent-text);
+  border: 1px solid var(--kd-border);
+}
+.kube-stat-card {
+  border-radius: 0.6rem;
+  background: var(--kd-surface);
+  border: 1px solid var(--kd-border);
+  padding: 0.65rem 0.85rem;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.kube-stat-card:hover {
+  border-color: var(--kd-accent-border);
+  transform: translateY(-1px);
+}
+.kube-stat-value {
+  font-weight: 800;
+  color: var(--kd-accent-text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.kube-stat-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--kd-text-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 0.15rem;
+}
 .kube-stats { @apply mx-auto mt-14 grid max-w-5xl grid-cols-2 gap-4 md:grid-cols-4; }
 .kube-stats > div { @apply flex flex-col rounded-lg border border-gray-200 bg-white/80 p-5 shadow-sm; }
 .kube-stats strong { @apply text-3xl text-purple; }
@@ -952,10 +1086,24 @@ body.kube-wide-reading .kube-lab-reading .kube-markdown { max-width: 88ch; }
   .kube-lab-reading .kube-markdown table { margin-left: -1rem; margin-right: -2.5rem; }
 }
 
-/* Code copy controls. */
-.kube-code-wrapper { @apply relative; }
-.kube-copy-code { @apply absolute right-3 top-3 rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-xs font-bold text-white opacity-0 transition focus:opacity-100 hover:bg-white/20; }
-.kube-code-wrapper:hover .kube-copy-code, .kube-copy-code:focus-visible { @apply opacity-100; }
+/* Code copy controls (consolidated). */
+.kube-code-wrapper { position: relative; margin-top: 1.5rem; }
+.kube-code-wrapper pre { padding-top: 3.25rem; }
+.kube-copy-code {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f8f7fc;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.375rem;
+  padding: 0.28rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 0.85;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+.kube-code-wrapper:hover .kube-copy-code, .kube-copy-code:focus-visible { opacity: 1; background: rgba(255, 255, 255, 0.2); }
 .kube-copy-status { @apply mt-4 text-center text-sm text-lighter; }
 
 /* Shared reading typography for lab and blog bodies. */

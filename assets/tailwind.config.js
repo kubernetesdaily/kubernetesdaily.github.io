@@ -17,7 +17,7 @@ module.exports = {
                 },
                 body: {
                     DEFAULT: colors.white,
-                    dark: theme('colors.brand-gray-700'),
+                    dark: '#181423',
                 },
                 purple: {
                     DEFAULT: theme('colors.brand-purple-800'),
@@ -29,25 +29,31 @@ module.exports = {
                 },
             }),
             colors: {
-                // purple
-                'brand-purple-100': '#caa2f5',
-                'brand-purple-200': '#cfbae6',
-                'brand-purple-300': '#967ab4',
-                'brand-purple-800': '#7c6f89',
+                // purple (Vivid Violet unified brand accent)
+                'brand-purple-100': '#ddd6fe',
+                'brand-purple-200': '#ddd6fe',
+                'brand-purple-300': '#c4b5fd',
+                'brand-purple-400': '#a78bfa',
+                'brand-purple-500': '#8b5cf6',
+                'brand-purple-600': '#7c3aed',
+                'brand-purple-700': '#5b21b6',
+                'brand-purple-800': '#6d28d9',
+                'brand-purple-900': '#2e1d47',
 
-                // gray
+                // gray (Deep Slate-Violet dark ramp)
                 'brand-gray-100': '#f9fafb',
                 'brand-gray-200': '#f5f6f7',
                 'brand-gray-300': '#f4f6f7',
-                'brand-gray-400': '#A1A1AA',
+                'brand-gray-400': '#a1a1aa',
                 'brand-gray-500': '#9fa3a6',
                 'brand-gray-550': '#717171',
                 'brand-gray-600': '#666666',
                 'brand-gray-650': '#4a4a4a',
-                'brand-gray-700': '#3d4449',
-                'brand-gray-750': '#3c4349',
-                'brand-gray-800': '#31373b',
-                'brand-gray-900': '#22272e',
+                'brand-gray-700': '#483e66',
+                'brand-gray-750': '#342d49',
+                'brand-gray-800': '#252035',
+                'brand-gray-850': '#1d192a',
+                'brand-gray-900': '#14111d',
 
                 // red
                 'brand-red-300': '#f56a6a',
@@ -162,12 +168,12 @@ module.exports = {
                             color: theme('colors.brand-gray-200'),
                         },
                         a: {
-                            color: theme('colors.brand-purple-100'),
+                            color: theme('colors.brand-purple-300'),
                             '&:hover': {
                                 'background-color': theme(
                                     'colors.brand-purple-100'
                                 ),
-                                color: colors.white,
+                                color: theme('colors.brand-gray-900'),
                             },
                         },
                         'a code': {
