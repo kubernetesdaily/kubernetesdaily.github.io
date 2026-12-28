@@ -671,13 +671,64 @@ html { scroll-padding-top: 160px; }
 @media(prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
 
 /* KubeDaily content pages, implemented by Phoenix templates. */
-.kube-site-header { @apply sticky top-0 z-50 border-b border-brand-gray-200 bg-white/95 shadow-sm backdrop-blur; }
-.kube-header-inner { @apply mx-auto flex flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-10; }
-.kube-brand { @apply self-start transition hover:opacity-80 lg:self-auto; }
-.kube-brand img { @apply block h-auto w-32 sm:w-36; }
-.kube-nav-menu { @apply -mx-1 flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-brand-gray-200 bg-brand-gray-100 p-1 shadow-inner px-1 dark:border-brand-gray-700 dark:bg-brand-gray-800 lg:mx-0; }
-.kube-nav-link { @apply whitespace-nowrap rounded-full px-3 py-2 text-sm font-bold text-primary transition hover:bg-white hover:text-purple hover:shadow-sm dark:text-primary-dark dark:hover:bg-brand-gray-700; }
-.kube-header-github { @apply hidden whitespace-nowrap rounded-full bg-brand-gray-900 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-purple hover:shadow-md lg:inline-flex; }
+.kube-site-header {
+  @apply sticky top-0 z-50 border-b backdrop-blur-md;
+  background-color: rgba(255, 255, 255, 0.92);
+  border-color: var(--kd-border);
+}
+html.dark .kube-site-header,
+.dark .kube-site-header {
+  background-color: rgba(20, 17, 29, 0.9);
+  border-color: var(--kd-border);
+}
+.kube-header-inner { @apply mx-auto flex flex-col gap-2.5 px-4 py-2.5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-10; max-width: 1520px; }
+.kube-header-top { @apply flex w-full items-center justify-between gap-3 lg:contents; }
+.kube-brand { @apply inline-flex shrink-0 items-center rounded-lg px-1 py-0.5 transition hover:opacity-90; }
+html.dark .kube-brand,
+.dark .kube-brand { background: #ffffff; padding: 0.25rem 0.5rem; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
+.kube-brand img { @apply block h-auto w-28 sm:w-32; }
+.kube-header-actions { @apply flex shrink-0 items-center gap-2; }
+.kube-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--kd-border-strong);
+  background: var(--kd-surface);
+  color: var(--kd-text);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.kube-theme-toggle:hover {
+  background: var(--kd-surface-elevated);
+  border-color: var(--kd-accent-border);
+}
+.kube-nav-menu {
+  @apply -mx-1 flex max-w-full items-center gap-1 overflow-x-auto rounded-full border p-1 px-1 lg:mx-0;
+  background: var(--kd-surface-elevated);
+  border-color: var(--kd-border);
+  scrollbar-width: none;
+}
+.kube-nav-menu::-webkit-scrollbar { display: none; }
+.kube-nav-link {
+  @apply whitespace-nowrap rounded-full border border-transparent px-3 py-1.5 text-sm font-bold transition;
+  color: var(--kd-text-muted);
+}
+.kube-nav-link:hover {
+  background: var(--kd-surface);
+  color: var(--kd-text);
+}
+.kube-header-github {
+  @apply hidden whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold shadow-sm transition lg:inline-flex;
+  background: var(--kd-text);
+  color: var(--kd-bg);
+}
+.kube-header-github:hover {
+  background: var(--kd-accent);
+  color: var(--kd-accent-fg);
+}
 .kube-hero { @apply relative overflow-hidden bg-gradient-to-br from-brand-gray-300 via-white to-purple-100; }
 .kube-hero h1 { @apply mx-auto mt-5 max-w-5xl text-4xl font-extrabold leading-tight tracking-tight text-heavy sm:text-6xl; }
 .kube-hero h1 span { @apply text-purple; }
@@ -1173,7 +1224,7 @@ body.kube-wide-reading .kube-lab-reading .kube-markdown { max-width: 88ch; }
 .kube-tools-directory-heading { @apply flex flex-col justify-between gap-5 md:flex-row md:items-end; }
 .kube-tools-directory-heading h2 { @apply mt-2 text-3xl font-extrabold text-heavy dark:text-heavy-dark; }
 .kube-tools-directory-heading > p { @apply max-w-xl leading-relaxed text-light dark:text-light-dark; }
-.kube-footer { @apply bg-brand-gray-900 text-brand-gray-300; }
+.kube-footer { @apply border-t border-brand-gray-750 bg-brand-gray-900 text-brand-gray-300; }
 .kube-footer-main { @apply mx-auto grid max-w-screen-2xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-10 lg:py-16; }
 .kube-footer-intro { @apply max-w-sm; }
 .kube-footer-wordmark { @apply inline-block rounded-lg bg-white p-2 shadow-sm; }

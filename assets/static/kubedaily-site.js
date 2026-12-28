@@ -1,4 +1,56 @@
 // Progressive enhancements shared by Phoenix and the static Pages export.
+// Color theme toggle (works in both Phoenix server mode and stripped static export).
+function syncThemeColor(isDark) {
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', isDark ? '#14111d' : '#6d28d9');
+}
+
+function applyTheme(isDark, persist) {
+  document.documentElement.classList.toggle('dark', isDark);
+  const toggle = document.getElementById('theme-toggle');
+  const sun = document.getElementById('theme-icon-sun');
+  const moon = document.getElementById('theme-icon-moon');
+  if (toggle) {
+    toggle.setAttribute('aria-pressed', String(isDark));
+    toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    toggle.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  if (sun) sun.classList.toggle('hidden', !isDark);
+  if (moon) moon.classList.toggle('hidden', isDark);
+  syncThemeColor(isDark);
+  if (persist) {
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch {}
+  }
+}
+
+(function initThemeToggle() {
+  let isDark = document.documentElement.classList.contains('dark');
+  applyTheme(isDark, false);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle && toggle.dataset.themeBound !== 'true') {
+    toggle.dataset.themeBound = 'true';
+    toggle.addEventListener('click', () => {
+      const nextDark = !document.documentElement.classList.contains('dark');
+      applyTheme(nextDark, true);
+    });
+  }
+  setTimeout(() => {
+    document.body?.classList.remove('preload');
+  }, 200);
+})();
+
+// Keep --kd-header-height synced with the actual sticky header height.
+(function syncHeaderHeight() {
+  const header = document.querySelector('.kube-site-header');
+  if (!header) return;
+  const update = () => {
+    const h = Math.ceil(header.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty('--kd-header-height', `${h}px`);
+  };
+  update();
+  window.addEventListener('resize', update, { passive: true });
+})();
+
 // Reading-width preference persists across visits.
 const readingToggle = document.querySelector('[data-reading-toggle]');
 if (readingToggle) {

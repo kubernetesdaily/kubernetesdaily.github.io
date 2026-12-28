@@ -3,7 +3,8 @@ const darkModeToggleContainer = document.getElementById(
 )
 const darkModeToggleInput = document.getElementById('dark-mode-toggle')
 
-// set up dark mode toggle
+// Legacy Phoenix-only toggle handler; #theme-toggle is owned by kubedaily-site.js
+// so static exports and Phoenix dev mode share a single listener without double-toggling.
 function setDarkMode(on) {
     const sunIcon = document.getElementById('sun-icon')
     const moonIcon = document.getElementById('moon-icon')
@@ -21,40 +22,28 @@ function setDarkMode(on) {
     }
 }
 
-// Will prefer dark mode, if the user has set it on their device.
-const userPrefersDarkMode =
-    window.matchMedia &&
-    window.matchMedia('(prefers-color-scheme: dark)').matches
-
-// If the user has taken an active choice to set mode, which is stored
-// in local storage, use that. Otherwise, prefer user device preference.
-if (localStorage.theme) {
-    setDarkMode(localStorage.theme === 'dark')
-} else if (
-    userPrefersDarkMode ||
-    document.documentElement.classList.contains('dark')
-) {
-    setDarkMode(true)
-} else {
-    setDarkMode(false)
-}
-
 if (darkModeToggleContainer && darkModeToggleInput) {
+    const hasModernToggle = Boolean(document.getElementById('theme-toggle'))
+    if (!hasModernToggle) {
+        let saved = null
+        try {
+            saved = localStorage.getItem('theme')
+        } catch {}
+        const userPrefersDarkMode =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches
+        setDarkMode(saved ? saved === 'dark' : userPrefersDarkMode || document.documentElement.classList.contains('dark'))
+    }
+
     darkModeToggleContainer.addEventListener('click', function () {
-        if (darkModeToggleInput.checked) {
-            localStorage.theme = 'light'
-            setDarkMode(false)
-        } else {
-            localStorage.theme = 'dark'
-            setDarkMode(true)
-        }
+        const nextDark = !darkModeToggleInput.checked
+        try {
+            localStorage.setItem('theme', nextDark ? 'dark' : 'light')
+        } catch {}
+        setDarkMode(nextDark)
     })
 }
 
-// remove preload class after the page laods so the styles
-// will transition smoothly when switching between dark and
-// light mode. Without the preload class, the transition will
-// happen on page load if dark mode is enabled
 setTimeout(() => {
     document.body.classList.remove('preload')
 }, 200)
