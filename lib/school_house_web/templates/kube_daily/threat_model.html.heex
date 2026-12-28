@@ -39,166 +39,210 @@
   </div>
 </section>
 
+<!-- Sticky 8-Tab Workspace Switcher -->
+<nav class="tm-workspace-nav" aria-label="Threat Model Studio sections">
+  <div class="tm-workspace-nav-inner" role="tablist" aria-label="Studio workspaces">
+    <button type="button" id="tm-tab-diagram" class="tm-workspace-tab is-active" role="tab" aria-selected="true" aria-controls="tm-panel-diagram" data-tm-tab="diagram">
+      Diagram <span class="tm-workspace-tab-count">4</span>
+    </button>
+    <button type="button" id="tm-tab-catalog" class="tm-workspace-tab" role="tab" aria-selected="false" aria-controls="tm-panel-catalog" data-tm-tab="catalog">
+      Catalog
+    </button>
+    <button type="button" id="tm-tab-policies" class="tm-workspace-tab" role="tab" aria-selected="false" aria-controls="tm-panel-policies" data-tm-tab="policies">
+      Policies <span class="tm-workspace-tab-count">8</span>
+    </button>
+    <button type="button" id="tm-tab-scorecard" class="tm-workspace-tab" role="tab" aria-selected="false" aria-controls="tm-panel-scorecard" data-tm-tab="scorecard">
+      Scorecard <span class="tm-workspace-tab-count">20</span>
+    </button>
+    <button type="button" id="tm-tab-mitre" class="tm-workspace-tab" role="tab" aria-selected="false" aria-controls="tm-panel-mitre" data-tm-tab="mitre">
+      MITRE <span class="tm-workspace-tab-count">10</span>
+    </button>
+    <button type="button" id="tm-tab-playbooks" class="tm-workspace-tab" role="tab" aria-selected="false" aria-controls="tm-panel-playbooks" data-tm-tab="playbooks">
+      Playbooks <span class="tm-workspace-tab-count">6</span>
+    </button>
+    <button type="button" id="tm-tab-bundles" class="tm-workspace-tab" role="tab" aria-selected="false" aria-controls="tm-panel-bundles" data-tm-tab="bundles">
+      Bundles <span class="tm-workspace-tab-count">5</span>
+    </button>
+    <button type="button" id="tm-tab-runbooks" class="tm-workspace-tab" role="tab" aria-selected="false" aria-controls="tm-panel-runbooks" data-tm-tab="runbooks">
+      Runbooks <span class="tm-workspace-tab-count">6</span>
+    </button>
+  </div>
+</nav>
+
 <div class="tm-shell threat-model-page">
 
-  <!-- Interactive Viewport Toolbar -->
+  <!-- Panel 1: Interactive Diagram Stage -->
+  <div id="tm-panel-diagram" class="tm-panel is-active" role="tabpanel" aria-labelledby="tm-tab-diagram" data-tm-panel="diagram">
+
+  <!-- Interactive Viewport Toolbar (Primary row + Collapsible Filters & Presets) -->
   <div class="tm-toolbar">
-    <div>
+    <div class="tm-toolbar-primary">
 
-      <!-- Top Row: Sheets, Search & View Controls -->
-      <div class="tm-meta-row">
+      <!-- Sheet Switcher Tabs (4 Sheets) -->
+      <div role="tablist" aria-label="Diagram sheets" class="tm-sheet-tabs">
+        <button type="button" id="btn-sheet-cluster" onclick="switchSheet('cluster')" class="tm-sheet-tab is-active">
+          <span class="tm-dot tm-dot--green"></span>
+          01 Register
+        </button>
+        <button type="button" id="btn-sheet-attack-chains" onclick="switchSheet('attack-chains')" class="tm-sheet-tab">
+          <span class="tm-dot tm-dot--red"></span>
+          02 Attack Chains
+        </button>
+        <button type="button" id="btn-sheet-security-architecture" onclick="switchSheet('security-architecture')" class="tm-sheet-tab">
+          <span class="tm-dot tm-dot--blue"></span>
+          03 Architecture
+        </button>
+        <button type="button" id="btn-sheet-flow-analysis" onclick="switchSheet('flow-analysis')" class="tm-sheet-tab">
+          <span class="tm-dot tm-dot--violet"></span>
+          04 Packet Flow
+        </button>
+      </div>
 
-        <!-- Sheet Switcher Tabs (4 Sheets) -->
-        <div role="tablist" class="tm-actions-row">
-          <button id="btn-sheet-cluster" onclick="switchSheet('cluster')" class="tm-sheet-tab is-active">
-            <span class="tm-dot tm-dot--green"></span>
-            01 · Master Threat Register
-          </button>
-          <button id="btn-sheet-attack-chains" onclick="switchSheet('attack-chains')" class="tm-sheet-tab">
-            <span class="tm-dot tm-dot--red"></span>
-            02 · Attack Chains &amp; Narratives
-          </button>
-          <button id="btn-sheet-security-architecture" onclick="switchSheet('security-architecture')" class="tm-sheet-tab">
-            <span class="tm-dot tm-dot--blue"></span>
-            03 · Layered Reference Architecture
-          </button>
-          <button id="btn-sheet-flow-analysis" onclick="switchSheet('flow-analysis')" class="tm-sheet-tab">
-            <span class="tm-dot tm-dot--violet"></span>
-            04 · Packet &amp; Flow Analysis
-          </button>
-        </div>
-
+      <div class="tm-toolbar-right">
         <!-- Live Search Box with Autocomplete Dropdown -->
-        <div class="tm-meta-group">
-          <div>
-            <input id="diagram-search-input" type="text" placeholder="Search (e.g. etcd, TA01, runc, P1, C01)..." oninput="handleSearch(this.value)" onfocus="handleSearch(this.value)" class="tm-search-input" />
-            <button id="search-clear-btn" onclick="clearSearch()" class="tm-search-clear">✕</button>
+        <div class="tm-search-wrap">
+          <div class="tm-search-field">
+            <input id="diagram-search-input" type="text" placeholder="Search etcd, TA01, P1..." aria-label="Search diagram components" oninput="handleSearch(this.value)" onfocus="handleSearch(this.value)" class="tm-search-input" />
+            <button type="button" id="search-clear-btn" onclick="clearSearch()" aria-label="Clear search" class="tm-search-clear">✕</button>
           </div>
           <span id="search-results-badge" class="tm-search-badge">0 matches</span>
-
-          <!-- Autocomplete Dropdown Menu -->
           <div id="search-autocomplete-dropdown" class="tm-dropdown"></div>
         </div>
 
+        <!-- Collapsible Filters & Presets Trigger -->
+        <button type="button" id="tm-filters-toggle" class="tm-filters-toggle" aria-expanded="false" aria-controls="tm-filters-panel" onclick="toggleFiltersPanel()">
+          <span>Filters &amp; Presets</span>
+          <span id="tm-filters-count" class="tm-filters-count" hidden>0</span>
+        </button>
+
         <!-- Zoom & Viewport Controls -->
-        <div class="tm-actions-row">
-          <button onclick="adjustZoom(-0.15)" title="Zoom Out (-)" class="tm-btn tm-btn--secondary tm-btn--sm">−</button>
+        <div class="tm-viewport-controls">
+          <button type="button" onclick="adjustZoom(-0.15)" title="Zoom Out (-)" aria-label="Zoom out" class="tm-btn tm-btn--secondary tm-btn--sm">−</button>
           <span id="zoom-indicator" class="tm-zoom-indicator">100%</span>
-          <button onclick="adjustZoom(0.15)" title="Zoom In (+)" class="tm-btn tm-btn--secondary tm-btn--sm">+</button>
-          <button onclick="resetZoom()" title="Reset View (0)" class="tm-btn tm-btn--secondary tm-btn--sm">Reset</button>
-          <button onclick="toggleFullscreen()" title="Toggle Fullscreen (f)" class="tm-btn tm-btn--secondary tm-btn--sm">⛶</button>
-          <button onclick="toggleShortcutsModal()" title="Keyboard Shortcuts (?)" class="tm-btn tm-btn--secondary tm-btn--sm">⌨ ?</button>
+          <button type="button" onclick="adjustZoom(0.15)" title="Zoom In (+)" aria-label="Zoom in" class="tm-btn tm-btn--secondary tm-btn--sm">+</button>
+          <button type="button" onclick="resetZoom()" title="Reset View (0)" class="tm-btn tm-btn--secondary tm-btn--sm">Reset</button>
+          <button type="button" onclick="toggleFullscreen()" title="Toggle Fullscreen (f)" aria-label="Toggle fullscreen" class="tm-btn tm-btn--secondary tm-btn--sm">⛶</button>
+          <button type="button" onclick="toggleShortcutsModal()" title="Keyboard Shortcuts (?)" aria-label="Keyboard shortcuts" class="tm-btn tm-btn--secondary tm-btn--sm">?</button>
 
           <!-- Download Dropdown -->
           <div class="tm-export-wrap">
-            <button onclick="toggleDownloadMenu()" class="tm-btn tm-btn--secondary tm-btn--sm">
-              ⬇ Export ▾
+            <button type="button" onclick="toggleDownloadMenu()" class="tm-btn tm-btn--secondary tm-btn--sm">
+              Export ▾
             </button>
             <div id="download-dropdown-menu" class="tm-dropdown tm-dropdown--right">
               <div class="tm-dropdown-heading">Draw.io XML Sources</div>
               <a href="/kubedaily/diagrams/kubernetes-threat-model.drawio" download="kubernetes-threat-model.drawio" class="tm-dropdown-item">
-                📄 Complete 4-Sheet (.drawio)
+                Complete 4-Sheet (.drawio)
               </a>
               <a href="/kubedaily/diagrams/kubernetes-security-architecture.drawio" download="kubernetes-security-architecture.drawio" class="tm-dropdown-item">
-                📄 Sheet 03 Standalone (.drawio)
+                Sheet 03 Standalone (.drawio)
               </a>
               <a href="/kubedaily/diagrams/kubernetes-flow-analysis.drawio" download="kubernetes-flow-analysis.drawio" class="tm-dropdown-item">
-                📄 Sheet 04 Standalone (.drawio)
+                Sheet 04 Standalone (.drawio)
               </a>
               <div class="tm-dropdown-heading">Active Sheet Render</div>
               <a id="btn-download-svg" href="/kubedaily/images/k8s-threat-model-cluster.svg" download="cluster.svg" class="tm-dropdown-item">
-                🎨 Active Sheet Vector (.svg)
+                Active Sheet Vector (.svg)
               </a>
               <a id="btn-download-png" href="/kubedaily/images/k8s-threat-model-cluster.png" download="cluster.png" class="tm-dropdown-item">
-                🖼️ Active Sheet Retina (.png)
+                Active Sheet Retina (.png)
               </a>
               <div class="tm-dropdown-heading">Threat Catalog Data</div>
-              <button onclick="exportCatalogJson()" class="tm-dropdown-item">
-                📦 JSON Threat Catalog
+              <button type="button" onclick="exportCatalogJson()" class="tm-dropdown-item">
+                JSON Threat Catalog
               </button>
             </div>
           </div>
         </div>
-
       </div>
 
-      <!-- Second Row: Depth Levels, Priority Filters & Traffic Flow -->
-      <div class="tm-drawer-footer">
+    </div>
 
+    <!-- Collapsible Filters & Grouped Scenario Presets -->
+    <div id="tm-filters-panel" class="tm-filters-panel" hidden>
+      <div class="tm-filters-row">
         <!-- Depth / Abstraction Levels -->
-        <div class="tm-meta-group">
+        <div class="tm-filter-group">
           <span class="tm-filter-label">Depth:</span>
           <div class="tm-segment-group">
-            <button id="level-btn-0" onclick="setLevel(0)" class="level-segment-btn active" title="Executive high-level topology">L0 · Boundary</button>
-            <button id="level-btn-1" onclick="setLevel(1)" class="level-segment-btn" title="Core Kubernetes services">L1 · Standard</button>
-            <button id="level-btn-2" onclick="setLevel(2)" class="level-segment-btn" title="Security controls & attack vectors">L2 · Security</button>
-            <button id="level-btn-3" onclick="setLevel(3)" class="level-segment-btn" title="eBPF, syscalls, namespaces & runtime">L3 · Kernel</button>
+            <button type="button" id="level-btn-0" onclick="setLevel(0)" class="level-segment-btn active" title="Executive high-level topology">L0 · Boundary</button>
+            <button type="button" id="level-btn-1" onclick="setLevel(1)" class="level-segment-btn" title="Core Kubernetes services">L1 · Standard</button>
+            <button type="button" id="level-btn-2" onclick="setLevel(2)" class="level-segment-btn" title="Security controls & attack vectors">L2 · Security</button>
+            <button type="button" id="level-btn-3" onclick="setLevel(3)" class="level-segment-btn" title="eBPF, syscalls, namespaces & runtime">L3 · Kernel</button>
           </div>
         </div>
 
         <!-- Priority Filters -->
-        <div class="tm-meta-group">
+        <div class="tm-filter-group">
           <span class="tm-filter-label">Priority:</span>
-          <button id="pri-btn-all" onclick="setPriorityFilter('all')" class="pri-pill-btn active">All</button>
-          <button id="pri-btn-pri-1" onclick="setPriorityFilter('pri-1')" class="pri-pill-btn pri-pill-btn--critical" title="Critical cluster compromise risk">🔴 Pri 1</button>
-          <button id="pri-btn-pri-2" onclick="setPriorityFilter('pri-2')" class="pri-pill-btn pri-pill-btn--high" title="High lateral movement risk">🟠 Pri 2</button>
-          <button id="pri-btn-pri-3" onclick="setPriorityFilter('pri-3')" class="pri-pill-btn pri-pill-btn--medium" title="Medium operational risk">🟡 Pri 3</button>
-          <button id="pri-btn-info" onclick="setPriorityFilter('info')" class="pri-pill-btn pri-pill-btn--info" title="Architecture insight">🔵 Info</button>
+          <button type="button" id="pri-btn-all" onclick="setPriorityFilter('all')" class="pri-pill-btn active">All</button>
+          <button type="button" id="pri-btn-pri-1" onclick="setPriorityFilter('pri-1')" class="pri-pill-btn pri-pill-btn--critical" title="Critical cluster compromise risk">Pri 1</button>
+          <button type="button" id="pri-btn-pri-2" onclick="setPriorityFilter('pri-2')" class="pri-pill-btn pri-pill-btn--high" title="High lateral movement risk">Pri 2</button>
+          <button type="button" id="pri-btn-pri-3" onclick="setPriorityFilter('pri-3')" class="pri-pill-btn pri-pill-btn--medium" title="Medium operational risk">Pri 3</button>
+          <button type="button" id="pri-btn-info" onclick="setPriorityFilter('info')" class="pri-pill-btn pri-pill-btn--info" title="Architecture insight">Info</button>
         </div>
 
         <!-- STRIDE Taxonomy Filter -->
-        <div class="tm-meta-group">
+        <div class="tm-filter-group">
           <span class="tm-filter-label">STRIDE:</span>
-          <button id="stride-btn-all" onclick="setStrideFilter('all')" class="stride-pill-btn active">All</button>
-          <button id="stride-btn-S" onclick="setStrideFilter('S')" class="stride-pill-btn" title="Spoofing">S</button>
-          <button id="stride-btn-T" onclick="setStrideFilter('T')" class="stride-pill-btn" title="Tampering">T</button>
-          <button id="stride-btn-R" onclick="setStrideFilter('R')" class="stride-pill-btn" title="Repudiation">R</button>
-          <button id="stride-btn-I" onclick="setStrideFilter('I')" class="stride-pill-btn" title="Information Disclosure">I</button>
-          <button id="stride-btn-D" onclick="setStrideFilter('D')" class="stride-pill-btn" title="Denial of Service">D</button>
-          <button id="stride-btn-E" onclick="setStrideFilter('E')" class="stride-pill-btn" title="Elevation of Privilege">E</button>
+          <button type="button" id="stride-btn-all" onclick="setStrideFilter('all')" class="stride-pill-btn active">All</button>
+          <button type="button" id="stride-btn-S" onclick="setStrideFilter('S')" class="stride-pill-btn" title="Spoofing">S</button>
+          <button type="button" id="stride-btn-T" onclick="setStrideFilter('T')" class="stride-pill-btn" title="Tampering">T</button>
+          <button type="button" id="stride-btn-R" onclick="setStrideFilter('R')" class="stride-pill-btn" title="Repudiation">R</button>
+          <button type="button" id="stride-btn-I" onclick="setStrideFilter('I')" class="stride-pill-btn" title="Information Disclosure">I</button>
+          <button type="button" id="stride-btn-D" onclick="setStrideFilter('D')" class="stride-pill-btn" title="Denial of Service">D</button>
+          <button type="button" id="stride-btn-E" onclick="setStrideFilter('E')" class="stride-pill-btn" title="Elevation of Privilege">E</button>
         </div>
 
         <!-- Traffic Flow Overlay Selector -->
-        <div class="tm-meta-group">
+        <div class="tm-filter-group">
           <span class="tm-filter-label">Flow:</span>
-          <button id="flow-btn-off" onclick="setTrafficFlow('off')" class="flow-pill-btn active">Off</button>
-          <button id="flow-btn-ingress" onclick="setTrafficFlow('ingress')" class="flow-pill-btn flow-pill-btn--ingress">🔴 Ingress</button>
-          <button id="flow-btn-egress" onclick="setTrafficFlow('egress')" class="flow-pill-btn flow-pill-btn--egress">🔵 Egress</button>
-          <button id="flow-btn-attack-path" onclick="setTrafficFlow('attack-path')" class="flow-pill-btn flow-pill-btn--attack">⚡ Attack</button>
+          <button type="button" id="flow-btn-off" onclick="setTrafficFlow('off')" class="flow-pill-btn active">Off</button>
+          <button type="button" id="flow-btn-ingress" onclick="setTrafficFlow('ingress')" class="flow-pill-btn flow-pill-btn--ingress">Ingress</button>
+          <button type="button" id="flow-btn-egress" onclick="setTrafficFlow('egress')" class="flow-pill-btn flow-pill-btn--egress">Egress</button>
+          <button type="button" id="flow-btn-attack-path" onclick="setTrafficFlow('attack-path')" class="flow-pill-btn flow-pill-btn--attack">Attack</button>
         </div>
 
+        <button type="button" id="tm-clear-filters-btn" onclick="clearDiagramFilters()" class="tm-btn tm-btn--ghost tm-btn--xs" hidden>Clear filters</button>
       </div>
 
-      <!-- Third Row: Quick Scenario Preset Views (spanning Sheets 1, 2, and 3) -->
-      <div class="tm-meta-group">
-        <span class="tm-filter-label">Preset Views:</span>
-        <button class="view-pill-btn active" onclick="applyPresetView('overview')">Cluster Overview</button>
-        <button class="view-pill-btn" onclick="applyPresetView('layered-architecture')">Layered Architecture</button>
-        <button class="view-pill-btn" onclick="applyPresetView('identity-access')">Identity &amp; Admin</button>
-        <button class="view-pill-btn" onclick="applyPresetView('supply-chain-zone')">Supply Chain Zone</button>
-        <button class="view-pill-btn" onclick="applyPresetView('worker-isolation')">Worker Isolation</button>
-        <button class="view-pill-btn view-pill-btn--flow" onclick="applyPresetView('api-request-flow')">API Request Flow</button>
-        <button class="view-pill-btn view-pill-btn--flow" onclick="applyPresetView('ingress-egress-flow')">Ingress &amp; Egress Flow</button>
-        <button class="view-pill-btn view-pill-btn--flow" onclick="applyPresetView('supply-chain-flow')">CI/CD Supply Flow</button>
-        <button class="view-pill-btn view-pill-btn--flow" onclick="applyPresetView('escape-containment-flow')">Host Breakout &amp; Telemetry</button>
-        <button class="view-pill-btn" onclick="applyPresetView('control-plane')">Control Plane</button>
-        <button class="view-pill-btn" onclick="applyPresetView('datastore-etcd')">Datastore &amp; KMS</button>
-        <button class="view-pill-btn" onclick="applyPresetView('data-plane')">Worker Nodes</button>
-        <button class="view-pill-btn" onclick="applyPresetView('threat-actors')">Threat Actors (TA)</button>
-        <button class="view-pill-btn" onclick="applyPresetView('kernel-ebpf')">Kernel &amp; eBPF</button>
-        <button class="view-pill-btn view-pill-btn--attack" onclick="applyPresetView('p1-ingress')">P1 Ingress</button>
-        <button class="view-pill-btn view-pill-btn--attack" onclick="applyPresetView('p2-token-abuse')">P2 Token Abuse</button>
-        <button class="view-pill-btn view-pill-btn--attack" onclick="applyPresetView('p3-supply-chain')">P3 Supply Chain</button>
-        <button class="view-pill-btn view-pill-btn--attack" onclick="applyPresetView('p4-container-escape')">P4 Host Breakout</button>
-        <button class="view-pill-btn view-pill-btn--attack" onclick="applyPresetView('p5-cloud-metadata')">P5 Cloud IMDS</button>
-        <button class="view-pill-btn view-pill-btn--attack" onclick="applyPresetView('p6-secrets-compromise')">P6 Secrets Harvest</button>
+      <!-- Grouped Scenario Presets -->
+      <div class="tm-presets-grid">
+        <div class="tm-preset-row">
+          <span class="tm-preset-row-label">Architecture</span>
+          <button type="button" class="view-pill-btn active" data-view="overview" onclick="applyPresetView('overview')">Cluster Overview</button>
+          <button type="button" class="view-pill-btn" data-view="layered-architecture" onclick="applyPresetView('layered-architecture')">Layered Architecture</button>
+          <button type="button" class="view-pill-btn" data-view="identity-access" onclick="applyPresetView('identity-access')">Identity &amp; Admin</button>
+          <button type="button" class="view-pill-btn" data-view="supply-chain-zone" onclick="applyPresetView('supply-chain-zone')">Supply Chain Zone</button>
+          <button type="button" class="view-pill-btn" data-view="worker-isolation" onclick="applyPresetView('worker-isolation')">Worker Isolation</button>
+          <button type="button" class="view-pill-btn" data-view="control-plane" onclick="applyPresetView('control-plane')">Control Plane</button>
+          <button type="button" class="view-pill-btn" data-view="datastore-etcd" onclick="applyPresetView('datastore-etcd')">Datastore &amp; KMS</button>
+          <button type="button" class="view-pill-btn" data-view="data-plane" onclick="applyPresetView('data-plane')">Worker Nodes</button>
+          <button type="button" class="view-pill-btn" data-view="threat-actors" onclick="applyPresetView('threat-actors')">Threat Actors (TA)</button>
+          <button type="button" class="view-pill-btn" data-view="kernel-ebpf" onclick="applyPresetView('kernel-ebpf')">Kernel &amp; eBPF</button>
+        </div>
+        <div class="tm-preset-row">
+          <span class="tm-preset-row-label">Flows</span>
+          <button type="button" class="view-pill-btn view-pill-btn--flow" data-view="api-request-flow" onclick="applyPresetView('api-request-flow')">API Request Flow</button>
+          <button type="button" class="view-pill-btn view-pill-btn--flow" data-view="ingress-egress-flow" onclick="applyPresetView('ingress-egress-flow')">Ingress &amp; Egress</button>
+          <button type="button" class="view-pill-btn view-pill-btn--flow" data-view="supply-chain-flow" onclick="applyPresetView('supply-chain-flow')">CI/CD Supply Flow</button>
+          <button type="button" class="view-pill-btn view-pill-btn--flow" data-view="escape-containment-flow" onclick="applyPresetView('escape-containment-flow')">Host Breakout &amp; Telemetry</button>
+        </div>
+        <div class="tm-preset-row">
+          <span class="tm-preset-row-label">Attack Chains</span>
+          <button type="button" class="view-pill-btn view-pill-btn--attack" data-view="p1-ingress" onclick="applyPresetView('p1-ingress')">P1 Ingress</button>
+          <button type="button" class="view-pill-btn view-pill-btn--attack" data-view="p2-token-abuse" onclick="applyPresetView('p2-token-abuse')">P2 Token Abuse</button>
+          <button type="button" class="view-pill-btn view-pill-btn--attack" data-view="p3-supply-chain" onclick="applyPresetView('p3-supply-chain')">P3 Supply Chain</button>
+          <button type="button" class="view-pill-btn view-pill-btn--attack" data-view="p4-container-escape" onclick="applyPresetView('p4-container-escape')">P4 Host Breakout</button>
+          <button type="button" class="view-pill-btn view-pill-btn--attack" data-view="p5-cloud-metadata" onclick="applyPresetView('p5-cloud-metadata')">P5 Cloud IMDS</button>
+          <button type="button" class="view-pill-btn view-pill-btn--attack" data-view="p6-secrets-compromise" onclick="applyPresetView('p6-secrets-compromise')">P6 Secrets Harvest</button>
+        </div>
       </div>
-
     </div>
   </div>
 
   <!-- Interactive Stage & Inspector Layout -->
-  <div id="diagram-viewport-container" class="kube-card tm-stage">
+  <div id="diagram-viewport-container" class="tm-stage">
 
     <!-- Floating Helper Pill -->
     <div class="tm-stage-badge">
@@ -213,7 +257,7 @@
     <div id="flow-stepper-card" class="tm-flow-stepper">
       <div class="tm-flow-stepper-head">
         <span id="flow-stepper-title" class="tm-flow-stepper-title">Active Flow</span>
-        <button onclick="setTrafficFlow('off')" class="tm-flow-stepper-close">✕ Close</button>
+        <button type="button" onclick="setTrafficFlow('off')" class="tm-flow-stepper-close">✕ Close</button>
       </div>
       <p id="flow-stepper-desc" class="tm-flow-stepper-desc"></p>
       <div id="flow-stepper-steps" class="tm-flow-stepper-steps"></div>
@@ -229,8 +273,11 @@
       </div>
     </div>
 
+    <!-- Mobile Drawer Backdrop Scrim -->
+    <div id="tm-drawer-backdrop" class="tm-drawer-backdrop" onclick="closeInspector()" aria-hidden="true"></div>
+
     <!-- 6-Tab Inspector Drawer (Slide-Over Panel) -->
-    <div id="inspector-drawer" class="tm-drawer">
+    <div id="inspector-drawer" class="tm-drawer" role="dialog" aria-label="Component inspector">
 
       <!-- Drawer Header -->
       <div class="tm-drawer-header">
@@ -437,7 +484,10 @@
     Copied to clipboard!
   </div>
 
+  </div><!-- /#tm-panel-diagram -->
+
   <!-- Threat Model Reference Matrix & Deep Technical Guides -->
+  <div id="tm-panel-catalog" class="tm-panel" role="tabpanel" aria-labelledby="tm-tab-catalog" data-tm-panel="catalog">
   <div class="tm-section">
     <div class="tm-pill">Threat Model Reference Catalog</div>
     <h2 class="tm-section-title">
@@ -1193,7 +1243,28 @@
       </div>
     </div>
 
-    <!-- Multi-Engine Policy-as-Code Library (Kyverno · In-Tree CEL · OPA Gatekeeper) -->
+    <!-- Developer Mix Task Documentation -->
+    <div class="tm-studio-panel-card tm-section">
+      <div class="tm-meta-row">
+        <span class="tm-meta-label tm-meta-label--flow">Developer &amp; Platform Tooling</span>
+        <span class="tm-badge">mix kubedaily.drawio</span>
+      </div>
+      <h3 class="tm-section-subtitle">Automated Elixir Pipeline for Draw.io Compilation</h3>
+      <p class="tm-card-desc">
+        KubeDaily features a built-in Mix task that watches and compiles <code class="kube-code">.drawio</code> XML diagram files into web-optimized, high-resolution vector SVGs and Retina-ready PNG assets using local Playwright and the official diagrams.net GraphViewer rendering engine.
+      </p>
+      <pre class="tm-code-pre tm-code-pre--compact"><code># Compile all 4 threat model diagram sheets
+mix kubedaily.drawio
+
+# Compile a custom diagram with 2x Retina PNG export
+mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static/kubedaily/images</code></pre>
+    </div>
+
+  </div>
+  </div><!-- /#tm-panel-catalog -->
+
+  <!-- Panel 3: Multi-Engine Policy-as-Code Library -->
+  <div id="tm-panel-policies" class="tm-panel" role="tabpanel" aria-labelledby="tm-tab-policies" data-tm-panel="policies">
     <div class="tm-section">
       <div class="tm-section-header">
         <div>
@@ -1550,8 +1621,10 @@
 
       </div>
     </div>
+  </div><!-- /#tm-panel-policies -->
 
-    <!-- Interactive Cluster Hardening Scorecard & Posture Auditor (Option 2) -->
+  <!-- Panel 4: Interactive Cluster Hardening Scorecard -->
+  <div id="tm-panel-scorecard" class="tm-panel" role="tabpanel" aria-labelledby="tm-tab-scorecard" data-tm-panel="scorecard">
     <div id="hardening-scorecard-section" class="tm-section">
       <div class="tm-section-header">
         <div>
@@ -1663,8 +1736,10 @@
         <!-- Rendered via JS -->
       </div>
     </div>
+  </div><!-- /#tm-panel-scorecard -->
 
-    <!-- MITRE ATT&CK for Containers Matrix Heatmap (Option 3) -->
+  <!-- Panel 5: MITRE ATT&CK for Containers Matrix Heatmap -->
+  <div id="tm-panel-mitre" class="tm-panel" role="tabpanel" aria-labelledby="tm-tab-mitre" data-tm-panel="mitre">
     <div id="mitre-matrix-section" class="tm-section">
       <div class="tm-section-header">
         <div>
@@ -1735,8 +1810,10 @@
         <!-- Rendered via JS -->
       </div>
     </div>
+  </div><!-- /#tm-panel-mitre -->
 
-    <!-- Red/Blue Team Attack Simulation Playbooks (Option 4) -->
+  <!-- Panel 6: Red/Blue Team Attack Simulation Playbooks -->
+  <div id="tm-panel-playbooks" class="tm-panel" role="tabpanel" aria-labelledby="tm-tab-playbooks" data-tm-panel="playbooks">
     <div id="attack-playbooks-section" class="tm-section">
       <div class="tm-section-header">
         <div>
@@ -1839,8 +1916,10 @@
 
       </div>
     </div>
+  </div><!-- /#tm-panel-playbooks -->
 
-    <!-- 1-Click Production Security Bundles (Option 5) -->
+  <!-- Panel 7: 1-Click Production Security Bundles -->
+  <div id="tm-panel-bundles" class="tm-panel" role="tabpanel" aria-labelledby="tm-tab-bundles" data-tm-panel="bundles">
     <div id="security-bundles-section" class="tm-section">
       <div class="tm-section-header">
         <div>
@@ -2016,8 +2095,10 @@
 
       </div>
     </div>
+  </div><!-- /#tm-panel-bundles -->
 
-    <!-- Incident Response & Containment Runbooks (Option 6) -->
+  <!-- Panel 8: Incident Response & Containment Runbooks -->
+  <div id="tm-panel-runbooks" class="tm-panel" role="tabpanel" aria-labelledby="tm-tab-runbooks" data-tm-panel="runbooks">
     <div id="incident-response-section" class="tm-section">
       <div class="tm-section-header">
         <div>
@@ -2056,26 +2137,8 @@
         <!-- Rendered via JS -->
       </div>
     </div>
+  </div><!-- /#tm-panel-runbooks -->
 
-    <!-- Developer Mix Task Documentation -->
-    <div class="tm-studio-panel-card tm-section">
-      <div class="tm-meta-row">
-        <span class="tm-meta-label tm-meta-label--flow">Developer &amp; Platform Tooling</span>
-        <span class="tm-badge">mix kubedaily.drawio</span>
-      </div>
-      <h3 class="tm-section-subtitle">Automated Elixir Pipeline for Draw.io Compilation</h3>
-      <p class="tm-card-desc">
-        KubeDaily features a built-in Mix task that watches and compiles <code class="kube-code">.drawio</code> XML diagram files into web-optimized, high-resolution vector SVGs and Retina-ready PNG assets using local Playwright and the official diagrams.net GraphViewer rendering engine.
-      </p>
-
-      <pre class="tm-code-pre tm-code-pre--compact"><code># Compile all 4 threat model diagram sheets
-mix kubedaily.drawio
-
-# Compile a custom diagram with 2x Retina PNG export
-mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static/kubedaily/images</code></pre>
-    </div>
-
-  </div>
 </div>
 
 
@@ -2090,6 +2153,135 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
   let currentPriority = 'all';
   let currentStride = 'all';
   let currentFlow = 'off';
+  let currentView = 'overview';
+  let currentWorkspaceTab = 'diagram';
+  let hasCheckedInitialUrl = false;
+
+  const WORKSPACE_TABS = ['diagram', 'catalog', 'policies', 'scorecard', 'mitre', 'playbooks', 'bundles', 'runbooks'];
+  const LEGACY_HASH_MAP = {
+    'hardening-scorecard-section': 'scorecard',
+    'mitre-matrix-section': 'mitre',
+    'attack-playbooks-section': 'playbooks',
+    'security-bundles-section': 'bundles',
+    'incident-response-section': 'runbooks',
+    'diagram-viewport-container': 'diagram'
+  };
+
+  function resolveWorkspaceTab(rawHash) {
+    const clean = (rawHash || '').replace(/^#/, '').trim();
+    if (!clean) return null;
+    if (WORKSPACE_TABS.includes(clean)) return clean;
+    if (LEGACY_HASH_MAP[clean]) return LEGACY_HASH_MAP[clean];
+    return null;
+  }
+
+  function activateWorkspaceTab(tabKey, opts = {}) {
+    if (!WORKSPACE_TABS.includes(tabKey)) return;
+    currentWorkspaceTab = tabKey;
+    const { updateHash = true, scroll = false } = opts;
+
+    WORKSPACE_TABS.forEach(key => {
+      const btn = document.getElementById(`tm-tab-${key}`);
+      const panel = document.querySelector(`[data-tm-panel="${key}"]`);
+      const isActive = key === tabKey;
+      if (btn) {
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.tabIndex = isActive ? 0 : -1;
+      }
+      if (panel) {
+        panel.classList.toggle('is-active', isActive);
+        panel.hidden = !isActive;
+      }
+    });
+
+    if (updateHash) {
+      const targetHash = `#${tabKey}`;
+      if (window.location.hash !== targetHash) {
+        window.history.replaceState({}, '', `${window.location.pathname}${window.location.search}${targetHash}`);
+      }
+    }
+
+    if (scroll) {
+      const target = tabKey === 'diagram'
+        ? document.getElementById('diagram-viewport-container')
+        : document.querySelector(`[data-tm-panel="${tabKey}"]`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+
+  function initWorkspaceTabs() {
+    const shell = document.querySelector('.threat-model-page');
+    if (shell) shell.classList.add('tm-tabs-ready');
+
+    const tabs = [...document.querySelectorAll('.tm-workspace-tab')];
+    tabs.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        activateWorkspaceTab(btn.dataset.tmTab, { updateHash: true, scroll: false });
+      });
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const dir = e.key === 'ArrowRight' ? 1 : -1;
+          const next = tabs[(idx + dir + tabs.length) % tabs.length];
+          next.focus();
+          activateWorkspaceTab(next.dataset.tmTab, { updateHash: true, scroll: false });
+        }
+      });
+    });
+
+    window.addEventListener('hashchange', () => {
+      const mapped = resolveWorkspaceTab(window.location.hash);
+      if (mapped && mapped !== currentWorkspaceTab) {
+        activateWorkspaceTab(mapped, { updateHash: false, scroll: false });
+      }
+    });
+
+    const initialTab = resolveWorkspaceTab(window.location.hash) || 'diagram';
+    activateWorkspaceTab(initialTab, { updateHash: false, scroll: false });
+  }
+
+  function toggleFiltersPanel(forceOpen) {
+    const panel = document.getElementById('tm-filters-panel');
+    const toggle = document.getElementById('tm-filters-toggle');
+    if (!panel || !toggle) return;
+    const isOpen = typeof forceOpen === 'boolean' ? forceOpen : panel.hidden;
+    panel.hidden = !isOpen;
+    toggle.setAttribute('aria-expanded', String(isOpen));
+  }
+
+  function updateFilterBadge() {
+    let count = 0;
+    if (currentLevel !== 0) count++;
+    if (currentPriority !== 'all') count++;
+    if (currentStride !== 'all') count++;
+    if (currentFlow !== 'off') count++;
+    if (currentView && currentView !== 'overview') count++;
+
+    const countEl = document.getElementById('tm-filters-count');
+    if (countEl) {
+      countEl.textContent = String(count);
+      countEl.hidden = count === 0;
+    }
+    const clearBtn = document.getElementById('tm-clear-filters-btn');
+    if (clearBtn) clearBtn.hidden = count === 0;
+  }
+
+  function clearDiagramFilters() {
+    currentView = 'overview';
+    document.querySelectorAll('.view-pill-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.view === 'overview');
+    });
+    setLevel(0);
+    setPriorityFilter('all');
+    setStrideFilter('all');
+    setTrafficFlow('off');
+    clearSearch();
+    updateFilterBadge();
+    updateUrlParams();
+  }
   let isDragging = false;
   let startX = 0, startY = 0;
   let scrollLeft = 0, scrollTop = 0;
@@ -2136,9 +2328,6 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
         svgEl.style.maxWidth = 'none';
         attachInteractiveListeners(svgEl);
       }
-
-      // Check if URL has a pin, preset view, level, or priority
-      checkUrlParams();
     } catch (err) {
       console.warn('Inlining SVG failed or offline, using standard vector image fallback:', err);
       target.innerHTML = `<img src="${sheetUrls[sheetKey].svg}" alt="Threat Model" class="tm-diagram-img" />`;
@@ -2180,12 +2369,14 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
     const catalog = window.KUBEDAILY_THREAT_MODEL_DATA ? window.KUBEDAILY_THREAT_MODEL_DATA.components : {};
     const data = catalog[slug.toLowerCase()] || findMetadata(idText);
 
+    activateWorkspaceTab('diagram', { updateHash: true, scroll: false });
+
     if (targetSheet && sheetUrls[targetSheet]) {
-      if (currentSheet !== targetSheet) switchSheet(targetSheet);
+      if (currentSheet !== targetSheet) switchSheet(targetSheet, { focusDiagram: false });
     } else if (slug.startsWith('p') && slug.length === 2 && currentSheet !== 'attack-chains') {
-      switchSheet('attack-chains');
+      switchSheet('attack-chains', { focusDiagram: false });
     } else if (!slug.startsWith('p') && currentSheet === 'attack-chains') {
-      switchSheet('cluster');
+      switchSheet('cluster', { focusDiagram: false });
     }
 
     // Scroll to viewport
@@ -2198,7 +2389,7 @@ mix kubedaily.drawio path/to/architecture.drawio --scale 2 --out-dir priv/static
     handleSearch(idText, false);
 
     // Open inspector
-    openInspector(data, idText);
+    openInspector(data, idText, { focusDiagram: true });
   }
 
   // Find matching metadata in threat model catalog
@@ -3638,9 +3829,14 @@ spec:
   }
 
   // Open Slide-over Inspector Drawer with all 6 Tabs
-  function openInspector(data, slugOrText) {
+  function openInspector(data, slugOrText, opts = {}) {
+    const { focusDiagram = true, silentUrl = false } = opts;
     const drawer = document.getElementById('inspector-drawer');
     if (!drawer) return;
+
+    if (focusDiagram && currentWorkspaceTab !== 'diagram') {
+      activateWorkspaceTab('diagram', { updateHash: true, scroll: true });
+    }
 
     currentPin = data.id || slugOrText;
     currentInspectorData = data;
@@ -3724,10 +3920,11 @@ spec:
     if (backdrop) backdrop.classList.add('is-open');
 
     // Update URL query parameters for deep linking
-    updateUrlParams();
+    if (!silentUrl) updateUrlParams();
   }
 
-  function closeInspector() {
+  function closeInspector(opts = {}) {
+    const { silentUrl = false } = opts;
     const drawer = document.getElementById('inspector-drawer');
     if (drawer) {
       drawer.classList.remove('is-open');
@@ -3739,7 +3936,7 @@ spec:
       activeElement = null;
     }
     currentPin = null;
-    updateUrlParams();
+    if (!silentUrl) updateUrlParams();
   }
 
   // Switch between Inspector Tabs (6 Tabs)
@@ -3777,6 +3974,7 @@ spec:
 
     // Filter SVG elements based on depth
     applyLevelFiltering(lvl);
+    updateFilterBadge();
     updateUrlParams();
   }
 
@@ -3817,6 +4015,7 @@ spec:
         handleSearch(matchingIds[0], false);
       }
     }
+    updateFilterBadge();
     updateUrlParams();
   }
 
@@ -3841,6 +4040,7 @@ spec:
         handleSearch(match.id, false);
       }
     }
+    updateFilterBadge();
   }
 
   // Traffic Flow Overlay Controller
@@ -3860,6 +4060,7 @@ spec:
 
     if (flowKey === 'off' || !catalogFlows[flowKey]) {
       if (stepperCard) stepperCard.style.display = 'none';
+      updateFilterBadge();
       return;
     }
 
@@ -3887,6 +4088,7 @@ spec:
     } else if (flowKey === 'attack-path') {
       handleSearch('P1', false);
     }
+    updateFilterBadge();
   }
 
   // Keyboard Shortcuts Modal Toggle
@@ -3969,8 +4171,12 @@ spec:
   }
 
   // Switch between Sheet 1, Sheet 2, Sheet 3, and Sheet 4
-  function switchSheet(sheetKey) {
+  function switchSheet(sheetKey, opts = {}) {
     if (!sheetUrls[sheetKey]) return;
+    const { focusDiagram = true, silentUrl = false, skipCloseInspector = false } = opts;
+    if (focusDiagram && currentWorkspaceTab !== 'diagram') {
+      activateWorkspaceTab('diagram', { updateHash: true, scroll: true });
+    }
     currentSheet = sheetKey;
     const data = sheetUrls[sheetKey];
 
@@ -3998,22 +4204,30 @@ spec:
       pngLink.download = `${sheetKey}.png`;
     }
 
-    closeInspector();
+    if (!skipCloseInspector) closeInspector({ silentUrl });
     loadSvg(sheetKey);
     resetZoom();
+    if (!silentUrl) updateUrlParams();
   }
 
   // Apply Pre-packaged View Scenarios
-  function applyPresetView(viewKey) {
+  function applyPresetView(viewKey, opts = {}) {
+    const { focusDiagram = true, silentUrl = false } = opts;
     const views = window.KUBEDAILY_THREAT_MODEL_DATA ? window.KUBEDAILY_THREAT_MODEL_DATA.views : {};
     const view = views[viewKey];
     if (!view) return;
 
-    document.querySelectorAll('.view-pill-btn').forEach(btn => btn.classList.remove('active'));
-    if (event && event.target) event.target.classList.add('active');
+    currentView = viewKey;
+    if (focusDiagram && currentWorkspaceTab !== 'diagram') {
+      activateWorkspaceTab('diagram', { updateHash: true, scroll: true });
+    }
+
+    document.querySelectorAll('.view-pill-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.view === viewKey);
+    });
 
     if (view.sheet !== currentSheet) {
-      switchSheet(view.sheet);
+      switchSheet(view.sheet, { focusDiagram: false, silentUrl: true, skipCloseInspector: true });
     }
 
     currentZoom = view.camera.zoom;
@@ -4033,7 +4247,8 @@ spec:
       handleSearch(view.highlight[0], false);
     }
 
-    updateUrlParams(viewKey);
+    updateFilterBadge();
+    if (!silentUrl) updateUrlParams(viewKey);
   }
 
   // Live Search & Autocomplete across SVG elements and Catalog
@@ -4165,19 +4380,24 @@ spec:
     }
   }
 
-  // URL Query Parameters Sync (Deep Linking)
+  // URL Query Parameters Sync (Deep Linking) — always preserves #hash
   function updateUrlParams(viewKey) {
+    const activeView = viewKey !== undefined ? viewKey : (currentView !== 'overview' ? currentView : null);
     const params = new URLSearchParams();
     params.set('sheet', currentSheet);
-    if (viewKey) params.set('view', viewKey);
+    if (activeView) params.set('view', activeView);
     if (currentPin) params.set('pin', currentPin);
     if (currentLevel !== 0) params.set('level', currentLevel);
     if (currentPriority !== 'all') params.set('priority', currentPriority);
-    const newUrl = `${window.location.pathname}?${params.toString()}`;
+    const hash = window.location.hash || '';
+    const newUrl = `${window.location.pathname}?${params.toString()}${hash}`;
     window.history.replaceState({}, '', newUrl);
   }
 
-  function checkUrlParams() {
+  async function checkUrlParams() {
+    if (hasCheckedInitialUrl) return;
+    hasCheckedInitialUrl = true;
+
     const params = new URLSearchParams(window.location.search);
     const sheet = params.get('sheet');
     const view = params.get('view');
@@ -4185,13 +4405,29 @@ spec:
     const level = params.get('level');
     const priority = params.get('priority');
 
-    if (sheet && sheet !== currentSheet && sheetUrls[sheet]) {
-      switchSheet(sheet);
-      return;
+    const initialHashTab = resolveWorkspaceTab(window.location.hash);
+    const shouldFocusDiagram = !initialHashTab || initialHashTab === 'diagram';
+
+    const targetSheet = (sheet && sheetUrls[sheet]) ? sheet : 'cluster';
+    if (targetSheet !== currentSheet) {
+      currentSheet = targetSheet;
+      const data = sheetUrls[targetSheet];
+      const badge = document.getElementById('sheet-title-badge');
+      if (badge) badge.textContent = data.title;
+      ['cluster', 'attack-chains', 'security-architecture', 'flow-analysis'].forEach(k => {
+        const btn = document.getElementById(`btn-sheet-${k}`);
+        if (btn) btn.className = k === targetSheet ? 'tm-sheet-tab is-active' : 'tm-sheet-tab';
+      });
+      const svgLink = document.getElementById('btn-download-svg');
+      const pngLink = document.getElementById('btn-download-png');
+      if (svgLink) { svgLink.href = data.svg; svgLink.download = `${targetSheet}.svg`; }
+      if (pngLink) { pngLink.href = data.png; pngLink.download = `${targetSheet}.png`; }
     }
 
-    if (level !== null && !isNaN(parseInt(level))) {
-      setLevel(parseInt(level));
+    await loadSvg(targetSheet);
+
+    if (level !== null && !isNaN(parseInt(level, 10))) {
+      setLevel(parseInt(level, 10));
     }
 
     if (priority) {
@@ -4199,14 +4435,19 @@ spec:
     }
 
     if (view) {
-      applyPresetView(view);
+      applyPresetView(view, { focusDiagram: shouldFocusDiagram, silentUrl: true });
     }
 
     if (pin) {
       const catalog = window.KUBEDAILY_THREAT_MODEL_DATA ? window.KUBEDAILY_THREAT_MODEL_DATA.components : {};
       if (catalog[pin.toLowerCase()]) {
-        openInspector(catalog[pin.toLowerCase()], pin);
+        openInspector(catalog[pin.toLowerCase()], pin, { focusDiagram: shouldFocusDiagram, silentUrl: true });
       }
+    }
+
+    updateFilterBadge();
+    if (sheet || view || pin || level !== null || priority) {
+      updateUrlParams(view || undefined);
     }
   }
 
@@ -4261,10 +4502,17 @@ spec:
       setPriorityFilter(priorities[nextIdx]);
     } else if (e.key === 'Escape') {
       const modal = document.getElementById('shortcuts-modal-overlay');
+      const dlMenu = document.getElementById('download-dropdown-menu');
+      const filtersPanel = document.getElementById('tm-filters-panel');
       if (modal && modal.classList.contains('is-open')) {
         toggleShortcutsModal();
-      } else {
+      } else if (dlMenu && dlMenu.style.display === 'block') {
+        dlMenu.style.display = 'none';
+      } else if (document.getElementById('inspector-drawer')?.classList.contains('is-open')) {
         closeInspector();
+      } else if (filtersPanel && !filtersPanel.hidden) {
+        toggleFiltersPanel(false);
+      } else {
         clearSearch();
       }
     }
@@ -5219,10 +5467,11 @@ set -euo pipefail
 
   // Initialize on page load
   document.addEventListener('DOMContentLoaded', () => {
-    loadSvg('cluster');
+    initWorkspaceTabs();
     initScorecard();
     initMitreMatrix();
     initPlaybooks();
     initIncidentRunbooks();
+    checkUrlParams();
   });
 </script>
